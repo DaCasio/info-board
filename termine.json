@@ -2098,19 +2098,6 @@
         "checklist": []
     },
     {
-        "name": "Papiertonne",
-        "start": null,
-        "ziel": "2026-11-29T18:00",
-        "tags": [
-            "INFO"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Für Mo, 30.11.2026",
-        "checklist": []
-    },
-    {
         "name": "Karre vom Grafi wegfahren",
         "start": null,
         "ziel": "2026-12-03T18:00",
