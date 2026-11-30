@@ -2456,5 +2456,18 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "Widersetzen Kasperle Veranstaltung",
+        "start": null,
+        "ziel": "2026-12-02T09:00",
+        "tags": [
+            "WAHLEN"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
