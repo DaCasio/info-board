@@ -2443,5 +2443,18 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "1on1 Carsten:Daniel",
+        "start": "2026-12-01T11:00",
+        "ziel": "2026-12-01T11:25",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
