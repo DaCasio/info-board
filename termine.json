@@ -2482,5 +2482,18 @@
         "days": [],
         "notiz": "Antidemokraten Debatte Sa An - Von Geheimdienst Infos Abschneiden ",
         "checklist": []
+    },
+    {
+        "name": "Landes Partei Tag CDU",
+        "start": null,
+        "ziel": "2026-12-05T09:00",
+        "tags": [
+            "WAHLEN"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "Kampfkandidatur der zahnlosen Tiger aus Schulze Lager",
+        "checklist": []
     }
 ]
