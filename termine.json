@@ -735,13 +735,11 @@
         "name": "Dämmerung (16:29–17:08 Uhr)",
         "start": "2026-12-01T15:50",
         "ziel": "2026-12-01T16:29",
-        "tags": [
-            "INFO"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "Bürgerliche Abenddämmerung in Neukirchen-Vluyn: Beginn (Sonnenuntergang) 16:29 Uhr, Ende (Dunkelheit) 17:08 Uhr.",
+        "notiz": "",
         "checklist": []
     },
     {
