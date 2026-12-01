@@ -2535,9 +2535,7 @@
         "name": "Dämmerung (16:29–17:08 Uhr)",
         "start": null,
         "ziel": "2026-12-01T17:08",
-        "tags": [
-            "INFO"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
