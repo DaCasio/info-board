@@ -2433,8 +2433,8 @@
     },
     {
         "name": "Widersetzen Kasperle Veranstaltung",
-        "start": null,
-        "ziel": "2026-12-02T09:00",
+        "start": "2026-12-02T08:00",
+        "ziel": "2026-12-02T17:00",
         "tags": [
             "WAHLEN"
         ],
