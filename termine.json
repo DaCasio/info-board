@@ -2482,5 +2482,18 @@
         "days": [],
         "notiz": "Kampfkandidatur der zahnlosen Tiger aus Schulze Lager",
         "checklist": []
+    },
+    {
+        "name": "RB Ende",
+        "start": null,
+        "ziel": "2026-12-07T06:00",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
