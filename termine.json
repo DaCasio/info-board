@@ -2506,5 +2506,18 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "PA TÜB OSPF",
+        "start": null,
+        "ziel": "2026-12-03T16:00",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "PA woltle sich mit einem Ergebnis zurückmelden.",
+        "checklist": []
     }
 ]
