@@ -2519,16 +2519,5 @@
         "days": [],
         "notiz": "Kunde steckt am 01.12. um und meldet sich am 4.12. ob Ticket zu oder weitermachen\nVerbindungab. 04960050",
         "checklist": []
-    },
-    {
-        "name": "Dämmerung (16:29–17:08 Uhr)",
-        "start": null,
-        "ziel": "2026-12-01T17:08",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
     }
 ]
