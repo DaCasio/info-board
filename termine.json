@@ -732,17 +732,6 @@
         "checklist": []
     },
     {
-        "name": "Dämmerung Start",
-        "start": null,
-        "ziel": "2026-12-01T16:29",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "Dämmerung (16:28–17:07 Uhr)",
         "start": "2026-12-02T15:49",
         "ziel": "2026-12-02T16:28",
