@@ -28,7 +28,7 @@
     },
     {
         "name": "Frei",
-        "start": "2026-12-31T00:00",
+        "start": "2026-12-31T14:30",
         "ziel": "2027-01-01T23:59",
         "tags": [
             "URLAUB"
@@ -36,7 +36,7 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "4 X ausschlafen :)",
+        "notiz": "",
         "checklist": []
     },
     {
