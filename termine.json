@@ -2417,14 +2417,14 @@
         "checklist": []
     },
     {
-        "name": "Widersetzen Kasperle Veranstaltung",
-        "start": "2026-12-02T08:00",
+        "name": "Feierabend",
+        "start": null,
         "ziel": "2026-12-02T17:00",
         "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "",
+        "notiz": "Widersetzen Kasperle Veranstaltung",
         "checklist": []
     },
     {
