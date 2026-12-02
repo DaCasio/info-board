@@ -2443,17 +2443,6 @@
         "checklist": []
     },
     {
-        "name": "PA TYT",
-        "start": "2026-12-02T14:30",
-        "ziel": "2026-12-02T16:30",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "PA TÜB OSPF",
         "start": null,
         "ziel": "2026-12-03T16:00",
