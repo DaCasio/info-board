@@ -2478,5 +2478,16 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "DKB - Keine Echtzeitüberweisung",
+        "start": "2026-12-02T17:45",
+        "ziel": "2026-12-03T01:30",
+        "tags": [],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
