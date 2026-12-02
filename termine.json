@@ -2420,13 +2420,11 @@
         "name": "Widersetzen Kasperle Veranstaltung",
         "start": "2026-12-02T08:00",
         "ziel": "2026-12-02T17:00",
-        "tags": [
-            "WAHLEN"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "Die dummen Linken, Grünen & die BumsSPD machen mal wieder ne Hirni Demo vor dem Landtag wegen des Ministerpräsidenten von der AFD",
+        "notiz": "",
         "checklist": []
     },
     {
