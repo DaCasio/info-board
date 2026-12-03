@@ -2453,7 +2453,7 @@
     },
     {
         "name": "Skoda Essen losfahren",
-        "start": "2026-12-03T12:00",
+        "start": "2026-12-03T11:30",
         "ziel": "2026-12-03T13:00",
         "tags": [],
         "repeat": "none",
