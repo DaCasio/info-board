@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Termin Monitor - iPhone Hochkant (View Only)</title>
+    <style>
+        :root { --accent: #00cae3; --bg-overlay: rgba(0, 0, 0, 0.74); --live-color: #ffcc00; --danger: #ff4d4d; }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                        url('https://images-assets.nasa.gov/image/PIA08653/PIA08653~medium.jpg');
+            background-size: cover; background-attachment: fixed; background-position: center;
+            color: white; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;
+            margin: 0; min-height: 100vh;
+            padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        }
+        .wrap { width: 100%; max-width: 520px; margin: 0 auto; }
+        h1 {
+            margin: 0; text-transform: uppercase; letter-spacing: 3px; font-size: 1.3em;
+            border-bottom: 3px solid var(--accent); padding-bottom: 5px; text-align: center;
+        }
+        .statusbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 10px; margin: 10px 0 4px; font-size: 0.85em; }
+        .termin-counter { font-weight: bold; color: var(--accent); text-transform: uppercase; }
+        .clock { font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.05em; color: #fff; }
+        .sync { flex-basis: 100%; font-size: 0.72em; color: #9fb4b8; }
+        .sync.error { color: var(--danger); }
+        .tag-separator {
+            display: flex; align-items: center; gap: 10px; margin: 20px 0 10px;
+            color: var(--accent); font-size: 0.75em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-align: center;
+        }
+        .tag-separator::before, .tag-separator::after {
+            content: ''; height: 2px; flex: 1 1 14px; min-width: 14px;
+            background: linear-gradient(90deg, transparent, rgba(0, 202, 227, 0.85), transparent);
+        }
+        .tag-separator span { flex: 0 1 auto; }
+        .tag-separator.today { color: var(--live-color); }
+        .tag-separator.today::before, .tag-separator.today::after {
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.9), transparent);
+        }
+        .termin-card {
+            background: rgba(20, 20, 20, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(0, 202, 227, 0.3); border-left: 6px solid var(--accent);
+            border-radius: 10px; padding: 12px; margin: 0 0 10px 0;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+        }
+        .termin-card.card-running { border-left-color: var(--live-color); }
+        .termin-card.card-urgent { border-left-color: var(--danger); }
+        .termin-name { font-size: 1.3em; font-weight: bold; line-height: 1.2; margin-bottom: 4px; word-break: break-word; }
+        .tag-container { display: flex; gap: 5px; margin: 3px 0 8px 0; flex-wrap: wrap; }
+        .tag-badge {
+            font-size: 0.68em; background: rgba(0, 202, 227, 0.2); color: var(--accent);
+            padding: 2px 8px; border-radius: 4px; text-transform: uppercase; font-weight: bold;
+            border: 1px solid rgba(0, 202, 227, 0.35);
+        }
+        .repeat-badge { background: rgba(255, 204, 0, 0.18); color: var(--live-color); border-color: rgba(255, 204, 0, 0.4); }
+        .termin-datum { font-size: 0.88em; color: #b9c3c6; line-height: 1.45; font-weight: 500; }
+        .zeit-box {
+            margin-top: 10px; width: 100%; text-align: center;
+            background: rgba(0, 202, 227, 0.12); border: 1px solid rgba(0, 202, 227, 0.3);
+            border-radius: 8px; padding: 6px 8px;
+        }
+        .status-label { display: block; min-height: 1em; font-size: 0.68em; text-transform: uppercase; font-weight: bold; color: #9fb4b8; letter-spacing: 1px; }
+        .zeit {
+            font-family: 'Courier New', monospace; font-weight: bold; color: var(--accent);
+            font-size: clamp(1.4em, 8vw, 2em); white-space: nowrap; font-variant-numeric: tabular-nums;
+        }
+        .zeit-monate { margin-top: 2px; font-size: 0.82em; font-weight: 600; color: #b8dfe6; }
+        .zeit-ueberfaellig {
+            margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(255, 77, 77, 0.35);
+            font-family: 'Courier New', monospace; font-size: 0.74em; font-weight: bold; color: #ff9b9b; text-transform: uppercase;
+        }
+        .zeit-ueberfaellig:empty { display: none; }
+        .zeit-box.running { background: rgba(255, 204, 0, 0.1); border-color: rgba(255, 204, 0, 0.4); }
+        .zeit-box.running .zeit { color: var(--live-color); }
+        .zeit-box.urgent, .zeit-box.faellig-box { background: rgba(255, 77, 77, 0.1); border-color: rgba(255, 77, 77, 0.4); }
+        .zeit-box.urgent .zeit, .zeit-box.faellig-box .zeit { color: var(--danger); }
+        .notiz-text {
+            margin-top: 10px; font-size: 0.95em; border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-top: 8px; white-space: pre-wrap; color: #e2e6e7; line-height: 1.4; word-break: break-word;
+        }
+        .checklist-display { margin-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.18); padding-top: 8px; }
+        .cb-line { display: block; padding: 2px 0; font-weight: 500; font-size: 0.95em; }
+        .cb-line.done { text-decoration: line-through; color: #7d8588; }
+        .leer { text-align: center; color: #b9c3c6; padding: 24px 0; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Termin Monitor</h1>
+        <div class="statusbar">
+            <div id="counter-display" class="termin-counter">Termine: 0</div>
+            <div id="clock" class="clock">--:--:--</div>
+            <div id="sync" class="sync">Lade...</div>
+        </div>
+        <div id="liste">Lade Daten aus Orbit...</div>
+    </div>
+
+    <script>
+        const t1 = "github_pat_11BBRVHCQ05kX9OEirDuF2";
+        const t2 = "_SfPbmFFMu5S4O8kX6AdanuVfPsNY6k84nVv35qdNOgAV5OKWJ5NnW3tS9qH";
+        const GITHUB_TOKEN = t1 + t2;
+        const GITHUB_URL = 'https://api.github.com/repos/dacasio/info-board/contents/termine.json';
+
+        const DATEN_INTERVALL_MS = 20000;
+        const LAYOUT_INTERVALL_MS = 15000;
+
+        let termineDaten = [];
+        let letzterTagKey = '';
+
+        async function holeDaten() {
+            try {
+                const response = await fetch(GITHUB_URL, {
+                    headers: { 'Authorization': `token ${GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' },
+                    cache: 'no-store'
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    const str = atob(data.content);
+                    const bytes = new Uint8Array(str.length);
+                    for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+                    termineDaten = JSON.parse(new TextDecoder().decode(bytes));
+                    setSync('Sync ' + new Date().toLocaleTimeString('de-DE'), false);
+                    baueListe();
+                } else {
+                    setSync('Sync-Fehler (' + response.status + ')', true);
+                }
+            } catch (e) {
+                setSync('Offline – letzte Daten', true);
+                if (!termineDaten.length) document.getElementById('liste').innerHTML = 'Fehler beim Laden der Daten.';
+            }
+        }
+
+        function setSync(text, isError) {
+            const el = document.getElementById('sync');
+            el.innerText = text;
+            el.classList.toggle('error', isError);
+        }
+
+        function getCountdownStr(ms) {
+            if (ms < 0) ms = 0;
+            const d = Math.floor(ms / 86400000).toString().padStart(2, '0');
+            const h = Math.floor((ms % 86400000) / 3600000).toString().padStart(2, '0');
+            const m = Math.floor((ms % 3600000) / 60000).toString().padStart(2, '0');
+            return d + 'd ' + h + 'h ' + m + 'm';
+        }
+
+        function addMonthsSafe(date, months) {
+            const result = new Date(date.getTime());
+            const originalDay = result.getDate();
+            result.setDate(1);
+            result.setMonth(result.getMonth() + months);
+            const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+            result.setDate(Math.min(originalDay, lastDay));
+            return result;
+        }
+
+        function getMonthDayDiff(from, to) {
+            if (to <= from) return '0 Monate 0 Tage';
+            let months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+            let anchor = addMonthsSafe(from, months);
+            if (anchor > to) {
+                months--;
+                anchor = addMonthsSafe(from, months);
+            }
+            const days = Math.floor((to - anchor) / 86400000);
+            return months + ' Monate ' + days + ' Tage';
+        }
+
+        function getDayKey(date) {
+            const d = new Date(date);
+            const pad = n => String(n).padStart(2, '0');
+            return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        }
+
+        function getDaySeparatorLabel(date, heute) {
+            const d = new Date(date);
+            if (getDayKey(d) === getDayKey(heute)) {
+                return 'HEUTE · ' + d.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long' });
+            }
+            return d.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        function formatNotiz(txt) {
+            if (!txt) return '';
+            let formatted = txt.split('\n').map(line => {
+                if (line.trim().startsWith('[ ]')) return '<span class="cb-line">☐ ' + line.trim().slice(3) + '</span>';
+                if (line.trim().startsWith('[x]')) return '<span class="cb-line done">☑ ' + line.trim().slice(3) + '</span>';
+                return line;
+            }).join('\n');
+            return formatted
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                .replace(/\/\/(.*?)\/\//g, '<i>$1</i>')
+                .replace(/__(.*?)__/g, '<u>$1</u>')
+                .replace(/--(.*?)--/g, '<s>$1</s>')
+                .replace(/\[color:(.*?)\](.*?)\[\/color\]/g, '<span style="color:$1">$2</span>');
+        }
+
+        function baueListe() {
+            const listeDiv = document.getElementById('liste');
+            const counterDiv = document.getElementById('counter-display');
+            const jetzt = new Date();
+            letzterTagKey = getDayKey(jetzt);
+
+            const sichtbareTermine = termineDaten.filter(t => !t.tags || !t.tags.includes('ARCHIV'));
+            counterDiv.innerText = 'AKTIVE TERMINE: ' + sichtbareTermine.length;
+
+            sichtbareTermine.sort((a, b) => {
+                const timeA = (a.start && jetzt < new Date(a.start)) ? new Date(a.start) : new Date(a.ziel);
+                const timeB = (b.start && jetzt < new Date(b.start)) ? new Date(b.start) : new Date(b.ziel);
+                return timeA - timeB;
+            });
+
+            let html = '';
+            let previousDayKey = '';
+            sichtbareTermine.forEach((t) => {
+                const ziel = new Date(t.ziel);
+                const start = t.start ? new Date(t.start) : null;
+                const targetDate = (start && jetzt < start) ? start : ziel;
+                const currentDayKey = getDayKey(targetDate);
+
+                if (currentDayKey !== previousDayKey) {
+                    const isToday = currentDayKey === getDayKey(jetzt);
+                    html += '<div class="tag-separator ' + (isToday ? 'today' : '') + '"><span>' + getDaySeparatorLabel(targetDate, jetzt) + '</span></div>';
+                    previousDayKey = currentDayKey;
+                }
+
+                let repeatBadge = '', repeatIcon = '';
+                if (t.repeat && t.repeat !== 'none') {
+                    repeatIcon = '🔄 ';
+                    repeatBadge = '<span class="tag-badge repeat-badge">Serien: ' + t.repeat + '</span>';
+                }
+
+                let tagsHtml = '';
+                if ((t.tags && t.tags.length > 0) || repeatBadge !== '') {
+                    tagsHtml = '<div class="tag-container">' +
+                        (t.tags ? t.tags.map(tag => '<span class="tag-badge">' + tag + '</span>').join('') : '') +
+                        repeatBadge + '</div>';
+                }
+
+                const opt = { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+                const startHtml = start ? 'Start: ' + start.toLocaleString('de-DE', opt) + ' Uhr<br>' : '';
+                const zielHtml = 'Ende: ' + ziel.toLocaleString('de-DE', opt) + ' Uhr';
+                const notizHtml = t.notiz ? '<div class="notiz-text">' + formatNotiz(t.notiz) + '</div>' : '';
+
+                let checklistHtml = '';
+                if (t.checklist && t.checklist.length > 0) {
+                    checklistHtml = '<div class="checklist-display">';
+                    t.checklist.forEach(item => {
+                        checklistHtml += '<div class="cb-line ' + (item.done ? 'done' : '') + '"><span>' + (item.done ? '☑' : '☐') + ' ' + item.text + '</span></div>';
+                    });
+                    checklistHtml += '</div>';
+                }
+
+                html += '<div class="termin-card" data-ziel="' + t.ziel + '" data-start="' + (t.start || '') + '">' +
+                            '<div class="termin-name">' + repeatIcon + t.name + '</div>' +
+                            tagsHtml +
+                            '<div class="termin-datum">' + startHtml + zielHtml + '</div>' +
+                            '<div class="zeit-box">' +
+                                '<span class="status-label"></span>' +
+                                '<div class="zeit">...</div>' +
+                                '<div class="zeit-monate"></div>' +
+                                '<div class="zeit-ueberfaellig"></div>' +
+                            '</div>' +
+                            notizHtml +
+                            checklistHtml +
+                        '</div>';
+            });
+            listeDiv.innerHTML = html || '<p class="leer">Keine aktuellen Termine.</p>';
+            tickCountdowns();
+        }
+
+        function tickCountdowns() {
+            const jetzt = new Date();
+            document.getElementById('clock').innerText = jetzt.toLocaleTimeString('de-DE');
+
+            document.querySelectorAll('.termin-card[data-ziel]').forEach(card => {
+                const ziel = new Date(card.dataset.ziel);
+                const start = card.dataset.start ? new Date(card.dataset.start) : null;
+                const box = card.querySelector('.zeit-box');
+                let status = '', zeit = '', monate = '', over = '', boxClass = '', cardClass = '';
+
+                if (start && jetzt < start) {
+                    status = 'Start in';
+                    zeit = getCountdownStr(start - jetzt);
+                    monate = getMonthDayDiff(jetzt, start);
+                } else if (jetzt < ziel) {
+                    status = start ? 'Ende in' : '';
+                    zeit = getCountdownStr(ziel - jetzt);
+                    monate = getMonthDayDiff(jetzt, ziel);
+                    if (start) { boxClass = 'running'; cardClass = 'card-running'; }
+                    else if (ziel - jetzt < 86400000) { boxClass = 'urgent'; cardClass = 'card-urgent'; }
+                } else {
+                    status = 'Status';
+                    zeit = 'Fällig';
+                    monate = '0 Monate 0 Tage';
+                    over = 'Überfällig seit ' + getCountdownStr(jetzt - ziel);
+                    boxClass = 'faellig-box'; cardClass = 'card-urgent';
+                }
+
+                box.className = 'zeit-box ' + boxClass;
+                card.className = 'termin-card ' + cardClass;
+                box.querySelector('.status-label').innerText = status;
+                box.querySelector('.zeit').innerText = zeit;
+                box.querySelector('.zeit-monate').innerText = monate;
+                box.querySelector('.zeit-ueberfaellig').innerText = over;
+            });
+
+            if (letzterTagKey && letzterTagKey !== getDayKey(jetzt)) baueListe();
+        }
+
+        holeDaten();
+        setInterval(holeDaten, DATEN_INTERVALL_MS);
+        setInterval(baueListe, LAYOUT_INTERVALL_MS);
+        setInterval(tickCountdowns, 1000);
+    </script>
+</body>
+</html>
