@@ -146,17 +146,6 @@
         "checklist": []
     },
     {
-        "name": "Skoda Essen",
-        "start": null,
-        "ziel": "2026-12-03T13:00",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Telefon: Herr Rittmeier ist Ansprechpartner\nServiceberater:  Heer Risthaus\nService: TÜV, AU, UVV & Batteriecheck.",
-        "checklist": []
-    },
-    {
         "name": "Pizza & Games 2.0 [In-person]",
         "start": "2027-02-17T16:30",
         "ziel": "2027-02-17T22:55",
