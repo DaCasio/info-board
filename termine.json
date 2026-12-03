@@ -2522,5 +2522,18 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "Zahnbürstenaufsatz wechseln",
+        "start": null,
+        "ziel": "2027-09-01T10:00",
+        "tags": [
+            "CASI"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
