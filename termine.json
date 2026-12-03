@@ -2483,5 +2483,16 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "Dämmerung (16:27–17:07 Uhr)",
+        "start": "2026-12-03T16:27",
+        "ziel": "2026-12-03T17:07",
+        "tags": [],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
