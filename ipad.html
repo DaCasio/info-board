@@ -302,7 +302,7 @@
                     zeit = getCountdownStr(ziel - jetzt);
                     monate = getMonthDayDiff(jetzt, ziel);
                     if (start) { boxClass = 'running'; cardClass = 'card-running'; }
-                    else if (ziel - jetzt < 86400000) { boxClass = 'urgent'; cardClass = 'card-urgent'; }
+                    else if (ziel - jetzt < 3600000) { boxClass = 'urgent'; cardClass = 'card-urgent'; }
                 } else {
                     status = 'Status';
                     zeit = 'Fällig';
