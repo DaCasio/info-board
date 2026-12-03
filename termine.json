@@ -2468,11 +2468,7 @@
         "name": "Skoda Essen nach Hause",
         "start": "2026-12-03T13:40",
         "ziel": "2026-12-03T14:40",
-        "tags": [
-            "TERMINE",
-            "CASI",
-            "AUTO"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
