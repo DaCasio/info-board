@@ -677,8 +677,8 @@
     },
     {
         "name": "Darlehen Ende",
-        "start": "2030-05-15T12:00",
-        "ziel": "2030-05-15T13:00",
+        "start": null,
+        "ziel": "2032-12-15T18:00",
         "tags": [
             "INFO"
         ],
