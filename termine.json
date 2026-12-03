@@ -2028,19 +2028,6 @@
         "checklist": []
     },
     {
-        "name": "Karre vom Grafi wegfahren",
-        "start": null,
-        "ziel": "2026-12-03T18:00",
-        "tags": [
-            "INFO"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Für Fr, 04.12.2026",
-        "checklist": []
-    },
-    {
         "name": "Bio-Tonne",
         "start": null,
         "ziel": "2026-12-07T18:00",
