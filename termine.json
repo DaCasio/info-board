@@ -2491,11 +2491,7 @@
         "name": "Skoda Essen fertigmachen",
         "start": "2026-12-03T11:20",
         "ziel": "2026-12-03T12:00",
-        "tags": [
-            "TERMINE",
-            "CASI",
-            "AUTO"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
