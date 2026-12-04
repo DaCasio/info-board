@@ -1,6 +1,6 @@
 # 🛰️ Termin Monitor - Orbital Control
 
-![Version](https://img.shields.io/badge/Version-3.6-00cae3.svg)
+![Version](https://img.shields.io/badge/Version-3.7-00cae3.svg)
 ![Status](https://img.shields.io/badge/Status-Operational-00ff00.svg)
 
 ---
@@ -21,6 +21,7 @@ Ein Kontrollzentrum für Termine, Fristen und Zeitfenster. Optimiert für die De
 - **Dringlichkeits-Markierung:** In `display.html`, `ipad.html` und `iphone.html` wird ein Termin ohne Startzeit erst in der letzten Stunde vor der Fälligkeit rot markiert. Fällige und überfällige Termine bleiben rot, laufende Termine mit Startzeit gelb.
 - **Smart Filtering:** LIVE-Erkennung, Archiv-Funktion und dynamische Tag-Filter.
 - **Rich Text & Checklisten:** Unterstützt Fettdruck, Kursivschrift, Unterstreichung, Durchstreichung, farbige Notizen und strukturierte Checklisten.
+- **Notiz-Tabellen:** In `ipad.html` und `iphone.html` werden Notizzeilen, deren Spalten mit Tabulatoren getrennt sind (z. B. aus einer Tabelle kopiert), als echte Tabelle dargestellt. Die erste Spalte ist linksbündig, Zahlen stehen rechtsbündig in gleich breiten Ziffern, eine Kopfzeile ohne Ziffern wird farbig abgesetzt, und bei zu wenig Platz lässt sich die Tabelle seitlich scrollen. Dadurch bleibt die Ausrichtung auch in Safari unabhängig von der Schriftart sauber.
 - **ICS-Import:** Importiert Termine aus `.ics`-Kalenderdateien; einzelne Einträge können vor dem Import ausgewählt werden.
 - **Display-Optimierung:** Separate, bewusst minimalistische `display.html` für E-Ink- und passive Bildschirme.
 - **Mobile Ansichten:** `ipad.html` und `iphone.html` zeigen die Termine read-only im Hochformat, mit Live-Uhr und Sync-Hinweis (jeweils mit Sekunden). `iphone.html` ist einspaltig aufgebaut. Die Termine selbst werden ohne Sekunden dargestellt.
@@ -38,6 +39,7 @@ Ein Kontrollzentrum für Termine, Fristen und Zeitfenster. Optimiert für die De
 | Tages-Trenner | Ja | Ja, für E-Ink vereinfacht | Ja | Ja |
 | Überfälligkeits-Zähler | Ja, sekundengenau | Ja, im Minutenraster | Ja, im Minutenraster | Ja, im Minutenraster |
 | Rote Markierung vor Fälligkeit | Nein | Letzte Stunde | Letzte Stunde | Letzte Stunde |
+| Tabellen in Notizen (Tabulator-Spalten) | Nein | Nein | Ja | Ja |
 
 ---
 
@@ -57,6 +59,7 @@ A control center for appointments, deadlines, and time windows. It is optimized 
 - **Urgency Highlight:** In `display.html`, `ipad.html`, and `iphone.html`, an appointment without a start time turns red only during the last hour before its deadline. Due and overdue items stay red; running items with a start time stay yellow.
 - **Smart Filtering:** LIVE detection, archiving, and dynamic tag filters.
 - **Rich Text & Checklists:** Supports bold, italic, underline, strikethrough, colored notes, and structured checklists.
+- **Note Tables:** In `ipad.html` and `iphone.html`, note lines whose columns are separated by tab characters (for example copied from a table) are rendered as a real table. The first column is left-aligned, numbers are right-aligned with fixed-width digits, a header row without digits is highlighted, and the table scrolls horizontally if space is tight. This keeps the alignment clean in Safari regardless of the font.
 - **ICS Import:** Imports appointments from `.ics` calendar files, including pre-import item selection.
 - **Display Optimization:** A separate, deliberately minimalist `display.html` for E-Ink and passive screens.
 - **Mobile Views:** `ipad.html` and `iphone.html` show appointments read-only in portrait mode, with a live clock and sync status (both with seconds). `iphone.html` uses a single-column layout. The appointments themselves are shown without seconds.
@@ -119,10 +122,15 @@ A control center for appointments, deadlines, and time windows. It is optimized 
 - **DE:** Ergänzt sichtbare Tages-Trenner in Monitor und E-Ink-Display. Der heutige Bereich wird besonders markiert. Überfällige Termine bleiben auf `FÄLLIG` und zeigen zusätzlich eine fortlaufende Zeit seit dem Fälligkeitszeitpunkt. Die Monats-/Resttage-Anzeige bleibt erhalten.
 - **EN:** Added visible day separators in both the Monitor and E-Ink display. Today is highlighted. Overdue items remain marked as `DUE` and additionally show elapsed time since their deadline. The months/remaining-days display remains available.
 
-### **v3.6 - Mobile Views & Urgency Tuning (Current)**
+### **v3.6 - Mobile Views & Urgency Tuning**
 
 - **DE:** Neu sind `ipad.html` und `iphone.html` als read-only-Ansichten im Hochformat (Live-Uhr, Sync-Hinweis, Tages-Trenner, Überfälligkeits-Zähler, Monate/Resttage, Notizen, Checklisten; Archiv-Termine werden ausgeblendet). `index.html` kennt zusätzlich die Wiederholung „Quartalsweise“ (alle 3 Monate, mit Monatsende-Schutz). In `display.html`, `ipad.html` und `iphone.html` werden Termine ohne Startzeit erst in der letzten Stunde vor der Fälligkeit rot markiert (vorher 24 Stunden).
 - **EN:** Added `ipad.html` and `iphone.html` as read-only portrait views (live clock, sync status, day separators, overdue counter, months/remaining days, notes, checklists; archived items are hidden). `index.html` also supports the new “Quarterly” recurrence (every 3 months, with month-end protection). In `display.html`, `ipad.html`, and `iphone.html`, appointments without a start time now turn red only during the last hour before their deadline (previously 24 hours).
+
+### **v3.7 - Note Tables (Current)**
+
+- **DE:** `ipad.html` und `iphone.html` stellen Notizzeilen mit Tabulator-getrennten Spalten (z. B. Tilgungspläne aus einer Tabelle) jetzt als echte HTML-Tabelle dar. Das behebt die unsaubere Spaltenausrichtung in Safari, die durch schriftabhängige Tabulator-Abstände entstand. Normaler Notiztext mit Fett, Farben und Checkboxen bleibt unverändert.
+- **EN:** `ipad.html` and `iphone.html` now render note lines with tab-separated columns (for example amortization schedules copied from a table) as a real HTML table. This fixes the uneven column alignment in Safari caused by font-dependent tab stops. Regular note text with bold, colors, and checkboxes is unchanged.
 
 ---
 
@@ -146,7 +154,8 @@ A control center for appointments, deadlines, and time windows. It is optimized 
 - `ipad.html` beziehungsweise `iphone.html` im Browser öffnen oder über „Zum Home-Bildschirm“ als Web-App ablegen; ein Login ist nicht erforderlich.
 - Die Daten werden alle 20 Sekunden von GitHub geladen, die Liste wird alle 15 Sekunden neu aufgebaut, die Countdowns laufen jede Sekunde.
 - Die Ansichten sind read-only. Termine bearbeiten und anlegen ist nur in `index.html` möglich.
+- Für Tabellen in Notizen die Spalten mit Tabulator trennen (z. B. aus einer Tabelle kopieren); die erste Zeile ohne Ziffern wird als Kopfzeile dargestellt.
 
 ---
 
-*Orbital Control Systems v3.6 - Precision Scheduling for Mission Critical Operations.*
+*Orbital Control Systems v3.7 - Precision Scheduling for Mission Critical Operations.*
