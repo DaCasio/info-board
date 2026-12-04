@@ -2402,5 +2402,18 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "X",
+        "start": null,
+        "ziel": "2026-12-22T08:00",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
