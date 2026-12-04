@@ -32,8 +32,20 @@
             font-size: 1.1em;
         }
 
+        /* NEU: Zweispaltiges Raster, Reihenfolge zeilenweise: 1,2 / 3,4 / 5,6 ... */
+        #liste {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 20px;
+            align-items: stretch;
+        }
+
+        /* Trenner und Hinweistexte nehmen die volle Breite ein */
+        #liste > p { grid-column: 1 / -1; }
+
         /* NEU: Minimalistischer Trenner beim Wechsel zu einem anderen Termin-Tag */
         .tag-separator {
+            grid-column: 1 / -1;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -64,19 +76,20 @@
 
         .termin-card {
             border: 3px solid black;
-            margin: 15px 0;
+            margin: 0 0 15px 0;
             padding: 15px;
             background-color: #fdfdfd;
             display: block;
+            min-width: 0;
         }
 
         .card-urgent { border-color: #ff4d4d; background-color: #fffafa; }
         .card-running { border-color: #ffcc00; background-color: #fffff0; }
 
-        .card-header { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; gap: 20px; }
+        .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; width: 100%; gap: 20px; }
 
-        .termin-info { flex: 1; }
-        .termin-name { font-size: 1.6em; font-weight: bold; color: black; margin-bottom: 5px; }
+        .termin-info { flex: 1 1 200px; min-width: 0; }
+        .termin-name { font-size: 1.6em; font-weight: bold; color: black; margin-bottom: 5px; overflow-wrap: anywhere; }
 
         .tag-container { display: flex; gap: 6px; margin: 5px 0 10px 0; flex-wrap: wrap; }
         .tag-badge {
@@ -104,6 +117,7 @@
             white-space: pre-wrap;
             color: #333;
             line-height: 1.4;
+            overflow-wrap: anywhere;
         }
 
         .checklist-display { margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 10px; }
@@ -142,6 +156,11 @@
         .faellig { color: #ff4d4d !important; text-transform: uppercase; }
         .urgent-text { color: #ff4d4d !important; }
         .running-text { color: #ffcc00 !important; }
+
+        /* Schmale Bildschirme: zurück auf eine Spalte */
+        @media (max-width: 1000px) {
+            #liste { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
 </head>
 <body>
