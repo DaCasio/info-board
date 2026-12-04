@@ -82,6 +82,12 @@
             margin-top: 10px; font-size: 0.95em; border-top: 1px solid rgba(255, 255, 255, 0.14);
             padding-top: 8px; white-space: pre-wrap; color: #e2e6e7; line-height: 1.4; word-break: break-word;
         }
+        .notiz-tabelle-wrap { margin: 6px 0 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .notiz-tabelle { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; white-space: normal; font-size: 0.9em; line-height: 1.35; }
+        .notiz-tabelle th, .notiz-tabelle td { padding: 3px 6px; text-align: right; white-space: nowrap; }
+        .notiz-tabelle th:first-child, .notiz-tabelle td:first-child { text-align: left; }
+        .notiz-tabelle th { color: var(--accent); border-bottom: 1px solid rgba(0, 202, 227, 0.5); text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.4px; }
+        .notiz-tabelle tr:nth-child(even) td { background: rgba(255, 255, 255, 0.05); }
         .checklist-display { margin-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.18); padding-top: 8px; }
         .cb-line { display: block; padding: 2px 0; font-weight: 500; font-size: 0.95em; }
         .cb-line.done { text-decoration: line-through; color: #7d8588; }
@@ -184,8 +190,7 @@
             return d.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
         }
 
-        function formatNotiz(txt) {
-            if (!txt) return '';
+        function formatNotizText(txt) {
             let formatted = txt.split('\n').map(line => {
                 if (line.trim().startsWith('[ ]')) return '<span class="cb-line">☐ ' + line.trim().slice(3) + '</span>';
                 if (line.trim().startsWith('[x]')) return '<span class="cb-line done">☑ ' + line.trim().slice(3) + '</span>';
@@ -197,6 +202,33 @@
                 .replace(/__(.*?)__/g, '<u>$1</u>')
                 .replace(/--(.*?)--/g, '<s>$1</s>')
                 .replace(/\[color:(.*?)\](.*?)\[\/color\]/g, '<span style="color:$1">$2</span>');
+        }
+
+        function buildNotizTabelle(rows) {
+            const hasHeader = !/\d/.test(rows[0].join(''));
+            let h = '<div class="notiz-tabelle-wrap"><table class="notiz-tabelle">';
+            rows.forEach((cells, i) => {
+                const tag = (hasHeader && i === 0) ? 'th' : 'td';
+                h += '<tr>' + cells.map(c => '<' + tag + '>' + c.trim() + '</' + tag + '>').join('') + '</tr>';
+            });
+            return h + '</table></div>';
+        }
+
+        function formatNotiz(txt) {
+            if (!txt) return '';
+            const lines = txt.replace(/\r/g, '').split('\n');
+            let html = '';
+            let textBuf = [];
+            let rows = [];
+            const flushText = () => { if (textBuf.length) { html += formatNotizText(textBuf.join('\n')); textBuf = []; } };
+            const flushTable = () => { if (rows.length) { html += buildNotizTabelle(rows); rows = []; } };
+            lines.forEach(line => {
+                if (line.indexOf('\t') !== -1) { flushText(); rows.push(line.split('\t')); }
+                else { flushTable(); textBuf.push(line); }
+            });
+            flushText();
+            flushTable();
+            return html;
         }
 
         function baueListe() {
