@@ -2391,19 +2391,6 @@
         "checklist": []
     },
     {
-        "name": "PA TÜB OSPF",
-        "start": null,
-        "ziel": "2026-12-04T08:30",
-        "tags": [
-            "ARBEIT"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "PA wollte sich mit einem Ergebnis zurückmelden.\nOSPF Routing 04960383",
-        "checklist": []
-    },
-    {
         "name": "PA TÜB Verbindung",
         "start": null,
         "ziel": "2026-12-04T16:00",
