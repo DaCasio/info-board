@@ -2326,19 +2326,6 @@
         "checklist": []
     },
     {
-        "name": "Landes Partei Tag CDU",
-        "start": null,
-        "ziel": "2026-12-05T09:00",
-        "tags": [
-            "WAHLEN"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Kampfkandidatur der zahnlosen Tiger aus Schulze Lager",
-        "checklist": []
-    },
-    {
         "name": "Zahnbürstenaufsatz wechseln",
         "start": null,
         "ziel": "2027-01-01T10:00",
