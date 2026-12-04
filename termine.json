@@ -2366,11 +2366,9 @@
     },
     {
         "name": "Innen Minister Konferenz",
-        "start": "2026-12-02T09:00",
+        "start": null,
         "ziel": "2026-12-04T20:00",
-        "tags": [
-            "WAHLEN"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
