@@ -2391,19 +2391,6 @@
         "checklist": []
     },
     {
-        "name": "PA TÜB Verbindung",
-        "start": null,
-        "ziel": "2026-12-04T16:00",
-        "tags": [
-            "ARBEIT"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Kunde steckt am 01.12. um und meldet sich am 4.12. ob Ticket zu oder weitermachen\nVerbindungab. 04960050",
-        "checklist": []
-    },
-    {
         "name": "Zahnbürstenaufsatz wechseln",
         "start": null,
         "ziel": "2027-01-01T10:00",
