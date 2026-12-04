@@ -2376,5 +2376,18 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "Spät",
+        "start": null,
+        "ziel": "2026-12-23T09:30",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "daily",
+        "repeatUntil": "2026-12-24",
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
