@@ -32,12 +32,20 @@
             font-size: 1.1em;
         }
 
-        /* NEU: Zweispaltiges Raster, Reihenfolge zeilenweise: 1,2 / 3,4 / 5,6 ... */
+        /* NEU: Raster, Reihenfolge zeilenweise (1,2,3 / 4,5,6 ...); Spaltenzahl nach Bildschirmbreite */
         #liste {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr);
             column-gap: 20px;
             align-items: stretch;
+        }
+
+        @media (min-width: 940px) {
+            #liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 1400px) {
+            #liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
 
         /* Trenner und Hinweistexte nehmen die volle Breite ein */
@@ -81,12 +89,14 @@
             background-color: #fdfdfd;
             display: block;
             min-width: 0;
+            overflow-wrap: anywhere;
+            container-type: inline-size;
         }
 
         .card-urgent { border-color: #ff4d4d; background-color: #fffafa; }
         .card-running { border-color: #ffcc00; background-color: #fffff0; }
 
-        .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; width: 100%; gap: 20px; }
+        .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; width: 100%; gap: 12px 20px; }
 
         .termin-info { flex: 1 1 200px; min-width: 0; }
         .termin-name { font-size: 1.6em; font-weight: bold; color: black; margin-bottom: 5px; overflow-wrap: anywhere; }
@@ -100,6 +110,7 @@
             font-size: 0.75em;
             font-weight: bold;
             text-transform: uppercase;
+            overflow-wrap: anywhere;
         }
         .repeat-badge {
             background-color: #eee;
@@ -121,14 +132,15 @@
         }
 
         .checklist-display { margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 10px; }
-        .cb-line { display: block; padding: 2px 0; font-weight: 500; }
+        .cb-line { display: block; padding: 2px 0; font-weight: 500; overflow-wrap: anywhere; }
         .cb-line.done { text-decoration: line-through; color: #888; }
 
-        .zeit-box { text-align: right; min-width: 200px; }
+        .zeit-box { text-align: right; min-width: min(200px, 100%); max-width: 100%; }
         .status-label { display: block; font-size: 0.75em; text-transform: uppercase; font-weight: bold; color: #666; }
         .zeit {
             font-family: 'Courier New', monospace;
             font-size: 1.8em;
+            font-size: clamp(1.25em, 5.5cqw, 1.8em);
             font-weight: bold;
             color: #00cae3;
             white-space: nowrap;
@@ -138,7 +150,6 @@
             font-size: 0.9em;
             font-weight: bold;
             color: #666;
-            white-space: nowrap;
         }
 
         /* NEU: Laufende Anzeige seit dem Fälligkeitszeitpunkt */
@@ -149,18 +160,12 @@
             font-size: 0.90em;
             font-weight: bold;
             color: #b30000;
-            white-space: nowrap;
             text-transform: uppercase;
         }
 
         .faellig { color: #ff4d4d !important; text-transform: uppercase; }
         .urgent-text { color: #ff4d4d !important; }
         .running-text { color: #ffcc00 !important; }
-
-        /* Schmale Bildschirme: zurück auf eine Spalte */
-        @media (max-width: 1000px) {
-            #liste { grid-template-columns: minmax(0, 1fr); }
-        }
     </style>
 </head>
 <body>
