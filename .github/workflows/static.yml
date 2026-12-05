@@ -3,12 +3,13 @@ name: Deploy static content to Pages
 concurrency:
   group: "pages"
   cancel-in-progress: true
-  
+
 on:
   push:
     branches: ["main"]
     paths-ignore:
       - 'termine.json' # Das verhindert den Build bei Termin-Updates
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,10 +17,7 @@ permissions:
   id-token: write
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }} # Hier war der Punkt falsch (jetzt korrigiert)
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,6 +28,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
