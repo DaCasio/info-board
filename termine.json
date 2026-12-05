@@ -2440,5 +2440,16 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "RB Ende",
+        "start": null,
+        "ziel": "2026-12-07T06:00",
+        "tags": [],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
