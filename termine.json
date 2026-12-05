@@ -1,19 +1,5 @@
 [
     {
-        "name": "Leasing Ende Auto",
-        "start": null,
-        "ziel": "2026-12-08T09:00",
-        "tags": [
-            "AUTO",
-            "CASI"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Wird auf 1 Jahr verlängert da Enyaq Bestellung nicht rausging.",
-        "checklist": []
-    },
-    {
         "name": "Bestellung Auto",
         "start": null,
         "ziel": "2027-07-19T09:30",
