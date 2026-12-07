@@ -1923,19 +1923,6 @@
         "checklist": []
     },
     {
-        "name": "Bio-Tonne",
-        "start": null,
-        "ziel": "2026-12-07T18:00",
-        "tags": [
-            "INFO"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Für Di, 08.12.2026",
-        "checklist": []
-    },
-    {
         "name": "Restmüll-Tonne",
         "start": null,
         "ziel": "2026-12-09T18:00",
