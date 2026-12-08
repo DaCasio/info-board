@@ -2414,17 +2414,6 @@
         "checklist": []
     },
     {
-        "name": "Termin ANO DSL planen",
-        "start": "2026-12-08T13:30",
-        "ziel": "2026-12-08T14:00",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Chris, Christoph, Sascha, Marc, Matthias & Me",
-        "checklist": []
-    },
-    {
         "name": "JF - AXN - ANO - Firewall",
         "start": "2026-12-08T14:00",
         "ziel": "2026-12-08T15:00",
