@@ -2423,5 +2423,18 @@
         "days": [],
         "notiz": "Chris, Christoph, Sascha, Marc, Matthias & Me",
         "checklist": []
+    },
+    {
+        "name": "JF - AXN - ANO - Firewall",
+        "start": "2026-12-08T14:00",
+        "ziel": "2026-12-08T15:00",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
