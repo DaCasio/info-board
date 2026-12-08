@@ -2018,7 +2018,7 @@
     {
         "name": "Connect / Infotainment Ablauf",
         "start": null,
-        "ziel": "2026-12-09T00:00",
+        "ziel": "2027-03-08T00:00",
         "tags": [
             "AUTO",
             "CASI"
@@ -2026,7 +2026,7 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "3 Monate Test minehmen, danach einmalig verlängern, Orten, Auf/Zuschließen, Blinken etc.",
+        "notiz": "Einmalig verlängern, Orten, Auf/Zuschließen, Blinken etc.",
         "checklist": []
     },
     {
