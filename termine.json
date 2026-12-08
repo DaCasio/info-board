@@ -2014,19 +2014,6 @@
         "checklist": []
     },
     {
-        "name": "MiPräWahl Siegmund",
-        "start": null,
-        "ziel": "2026-12-08T18:00",
-        "tags": [
-            "WAHLEN"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "Andreas-Bräm-Straße",
         "start": null,
         "ziel": "2027-03-01T00:00",
