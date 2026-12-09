@@ -1892,9 +1892,7 @@
         "name": "Restmüll-Tonne",
         "start": null,
         "ziel": "2026-12-09T18:00",
-        "tags": [
-            "INFO"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
