@@ -2489,5 +2489,16 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "Brrng Termine prüfen",
+        "start": null,
+        "ziel": "2026-12-14T08:45",
+        "tags": [],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "Prüfen ob Kalender Teams und Termin Monitor passen",
+        "checklist": []
     }
 ]
