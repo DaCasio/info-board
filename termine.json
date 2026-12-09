@@ -229,9 +229,7 @@
         "name": "Feierabend",
         "start": null,
         "ziel": "2026-12-09T17:40",
-        "tags": [
-            "ARBEIT"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
