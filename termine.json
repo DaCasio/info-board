@@ -2402,5 +2402,16 @@
         "days": [],
         "notiz": "CS0010915",
         "checklist": []
+    },
+    {
+        "name": "Snapshot ANO löschen",
+        "start": null,
+        "ziel": "2026-12-09T14:10",
+        "tags": [],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
