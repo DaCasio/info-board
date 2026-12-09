@@ -2494,7 +2494,10 @@
         "name": "Brrng Termine prüfen",
         "start": null,
         "ziel": "2026-12-14T08:45",
-        "tags": [],
+        "tags": [
+            "ARBEIT",
+            "UPD"
+        ],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
