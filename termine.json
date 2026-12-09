@@ -2469,5 +2469,18 @@
         "days": [],
         "notiz": "Prüfen ob Kalender Teams und Termin Monitor passen",
         "checklist": []
+    },
+    {
+        "name": "Feierabend",
+        "start": null,
+        "ziel": "2026-12-10T17:40",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
