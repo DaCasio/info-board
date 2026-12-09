@@ -417,8 +417,7 @@
         "ziel": "2026-12-10T10:00",
         "tags": [
             "TERMINE",
-            "KERO",
-            "CASI"
+            "KERO"
         ],
         "repeat": "none",
         "repeatUntil": null,
