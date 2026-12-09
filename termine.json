@@ -1889,17 +1889,6 @@
         "checklist": []
     },
     {
-        "name": "Restmüll-Tonne",
-        "start": null,
-        "ziel": "2026-12-09T18:00",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Für Do, 10.12.2026",
-        "checklist": []
-    },
-    {
         "name": "Wertstofftonne & Karre vom Grafi wegfahren",
         "start": null,
         "ziel": "2026-12-10T18:00",
