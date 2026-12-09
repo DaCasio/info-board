@@ -2395,7 +2395,7 @@
     {
         "name": "PA Zoom Meeting",
         "start": "2026-12-09T12:00",
-        "ziel": "2026-12-09T13:59",
+        "ziel": "2026-12-09T13:45",
         "tags": [],
         "repeat": "none",
         "repeatUntil": null,
