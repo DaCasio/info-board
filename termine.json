@@ -1850,19 +1850,6 @@
         "checklist": []
     },
     {
-        "name": "Wertstofftonne & Karre vom Grafi wegfahren",
-        "start": null,
-        "ziel": "2026-12-10T18:00",
-        "tags": [
-            "INFO"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Für Fr, 11.12.2026",
-        "checklist": []
-    },
-    {
         "name": "Karre vom Grafi wegfahren",
         "start": null,
         "ziel": "2026-12-17T18:00",
