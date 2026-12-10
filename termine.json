@@ -2110,7 +2110,7 @@
     {
         "name": "Loop CVE Task",
         "start": null,
-        "ziel": "2026-12-10T08:30",
+        "ziel": "2026-12-10T11:30",
         "tags": [
             "ARBEIT"
         ],
