@@ -412,20 +412,6 @@
         "checklist": []
     },
     {
-        "name": "Sticki Kero Zahnreinigung 🦷🪥💦",
-        "start": "2026-12-10T09:00",
-        "ziel": "2026-12-10T10:00",
-        "tags": [
-            "TERMINE",
-            "KERO"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "Sira & Jax Impfung Stichtag 18.10.💉 🐾🧸🐯🤎💛",
         "start": "2027-10-14T00:00",
         "ziel": "2027-10-15T00:00",
