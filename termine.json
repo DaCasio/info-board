@@ -293,7 +293,7 @@
         "checklist": []
     },
     {
-        "name": "Urlaub Angefragt",
+        "name": "Urlaub",
         "start": "2027-01-06T00:00",
         "ziel": "2027-01-08T23:59",
         "tags": [
@@ -302,7 +302,7 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "",
+        "notiz": "Genehmigt",
         "checklist": []
     },
     {
