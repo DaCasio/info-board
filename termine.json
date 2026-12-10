@@ -2315,20 +2315,6 @@
         "checklist": []
     },
     {
-        "name": "Panorama Update 11.2.10-h19",
-        "start": "2026-12-10T10:00",
-        "ziel": "2026-12-10T11:00",
-        "tags": [
-            "ARBEIT",
-            "UPD"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "USA DS / GR: passive, danach aktive",
         "start": "2026-12-15T09:00",
         "ziel": "2026-12-15T10:45",
