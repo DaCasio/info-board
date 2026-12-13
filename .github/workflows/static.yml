@@ -9,6 +9,7 @@ on:
     branches: ["main"]
     paths-ignore:
       - 'termine.json' # Das verhindert den Build bei Termin-Updates
+      - 'neu.json'
   workflow_dispatch:
 
 permissions:
