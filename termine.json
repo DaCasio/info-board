@@ -2386,5 +2386,19 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "07 Shanghai: passive, danach aktive",
+        "start": "2026-12-16T15:00",
+        "ziel": "2026-12-16T17:00",
+        "tags": [
+            "ARBEIT",
+            "UPD"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "Shanghai: CVE-2026-0342 durch aktives SAML am GP-Gateway betroffen; Gateway deaktiviert. h20-Verfügbarkeit am 17.12. prüfen; HA-Rückschwenk beachten.",
+        "checklist": []
     }
 ]
