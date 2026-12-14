@@ -2335,20 +2335,6 @@
         "checklist": []
     },
     {
-        "name": "Brrng Termine prüfen",
-        "start": null,
-        "ziel": "2026-12-14T08:45",
-        "tags": [
-            "ARBEIT",
-            "UPD"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "Prüfen ob Kalender Teams und Termin Monitor passen",
-        "checklist": []
-    },
-    {
         "name": "Feierabend",
         "start": null,
         "ziel": "2026-12-14T17:30",
