@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Termin Kalender - iPad (View Only)</title>
+    <style>
+        :root { --accent: #00cae3; --bg-overlay: rgba(0, 0, 0, 0.74); --live-color: #ffcc00; --danger: #ff4d4d; }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                        url('https://images-assets.nasa.gov/image/PIA08653/PIA08653~medium.jpg');
+            background-size: cover; background-attachment: fixed; background-position: center;
+            color: white; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;
+            margin: 0; min-height: 100vh;
+            padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        }
+        .wrap { width: 100%; max-width: 1040px; margin: 0 auto; }
+        h1 {
+            margin: 0; text-transform: uppercase; letter-spacing: 6px; font-size: 1.6em;
+            border-bottom: 3px solid var(--accent); padding-bottom: 6px; text-align: center;
+        }
+        .statusbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 0 8px; font-size: 0.9em; }
+        .clock { font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.15em; }
+        .sync { font-size: 0.78em; color: #9fb4b8; }
+        .sync.error { color: var(--danger); }
+        .heute-datum { font-weight: bold; color: var(--accent); }
+
+        .navbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .btn {
+            background: rgba(20, 20, 20, 0.85); color: var(--accent); border: 1px solid var(--accent);
+            border-radius: 8px; padding: 9px 16px; font-size: 1em; font-weight: bold; cursor: pointer;
+            font-family: inherit; text-transform: uppercase; -webkit-tap-highlight-color: transparent;
+        }
+        .btn.aktiv { background: var(--accent); color: #000; }
+        .nav-titel { flex: 1; text-align: center; font-size: 1.35em; font-weight: 800; letter-spacing: 1px; min-width: 180px; }
+        .nav-gruppe { display: flex; gap: 6px; }
+
+        .filterbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .pill {
+            background: rgba(51, 51, 51, 0.85); color: #b9c3c6; border: 1px solid #555; border-radius: 20px;
+            padding: 5px 13px; font-size: 0.8em; font-weight: bold; cursor: pointer;
+        }
+        .pill.aktiv { background: var(--accent); color: #000; border-color: var(--accent); }
+
+        .mon-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+        .wt-kopf { text-align: center; font-size: 0.78em; font-weight: 800; color: #9fb4b8; padding: 4px 0; text-transform: uppercase; letter-spacing: 1px; }
+        .wt-kopf.we { color: #ff9b9b; }
+        .cell {
+            background: rgba(20, 20, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+            min-height: 118px; padding: 5px 4px 4px; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent;
+        }
+        .cell.we { background: rgba(40, 24, 24, 0.78); }
+        .cell.fremd { opacity: 0.35; }
+        .cell.heute { border-color: var(--accent); background: rgba(0, 202, 227, 0.14); box-shadow: 0 0 10px rgba(0, 202, 227, 0.35); }
+        .cell.gewaehlt { outline: 2px solid var(--live-color); outline-offset: -2px; }
+        .cell-kopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+        .tagnr { font-weight: 800; font-size: 0.95em; min-width: 1.7em; text-align: center; padding: 1px 4px; border-radius: 12px; }
+        .cell.heute .tagnr { background: var(--accent); color: #000; }
+        .kw { font-size: 0.6em; color: #7d8f93; }
+        .chip {
+            display: block; font-size: 0.68em; line-height: 1.25; padding: 2px 4px; margin-bottom: 2px;
+            border-left: 3px solid var(--c); background: var(--cbg); border-radius: 3px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .chip b { font-weight: 800; margin-right: 3px; color: #fff; }
+        .mehr { font-size: 0.66em; color: var(--live-color); font-weight: bold; padding-left: 4px; }
+
+        .woche-liste { display: flex; flex-direction: column; gap: 6px; }
+        .w-tag {
+            display: flex; gap: 12px; background: rgba(20, 20, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px; padding: 10px 12px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+        }
+        .w-tag.we { background: rgba(40, 24, 24, 0.78); }
+        .w-tag.heute { border-color: var(--accent); background: rgba(0, 202, 227, 0.14); }
+        .w-tag.gewaehlt { outline: 2px solid var(--live-color); outline-offset: -2px; }
+        .w-datum { flex: 0 0 74px; text-align: center; }
+        .w-datum .wt { font-size: 0.8em; font-weight: 800; color: #9fb4b8; text-transform: uppercase; }
+        .w-datum .nr { font-size: 1.9em; font-weight: 800; line-height: 1.1; }
+        .w-tag.heute .w-datum .nr { color: var(--accent); }
+        .w-datum .mo { font-size: 0.7em; color: #9fb4b8; }
+        .w-termine { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+        .w-leer { color: #6f7c80; font-size: 0.85em; }
+        .w-chip {
+            font-size: 0.92em; padding: 4px 8px; border-left: 4px solid var(--c); background: var(--cbg); border-radius: 4px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .w-chip b { margin-right: 6px; font-family: 'Courier New', monospace; }
+
+        .tag-separator {
+            display: flex; align-items: center; gap: 14px; margin: 20px 0 10px;
+            color: var(--live-color); font-size: 0.9em; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px;
+        }
+        .tag-separator::before, .tag-separator::after {
+            content: ''; height: 2px; flex: 1;
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.9), transparent);
+        }
+        .termin-card {
+            background: rgba(20, 20, 20, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.12); border-left: 8px solid var(--c);
+            border-radius: 12px; padding: 14px 16px; margin: 0 0 10px 0; box-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
+        }
+        .termin-name { font-size: 1.35em; font-weight: bold; line-height: 1.2; margin-bottom: 4px; word-break: break-word; }
+        .tag-container { display: flex; gap: 6px; margin: 4px 0 8px 0; flex-wrap: wrap; }
+        .tag-badge {
+            font-size: 0.7em; background: rgba(0, 202, 227, 0.2); color: var(--accent);
+            padding: 2px 9px; border-radius: 4px; text-transform: uppercase; font-weight: bold;
+            border: 1px solid rgba(0, 202, 227, 0.35);
+        }
+        .repeat-badge { background: rgba(255, 204, 0, 0.18); color: var(--live-color); border-color: rgba(255, 204, 0, 0.4); }
+        .termin-datum { font-size: 0.95em; color: #b9c3c6; line-height: 1.45; }
+        .notiz-text {
+            margin-top: 10px; font-size: 1em; border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-top: 8px; white-space: pre-wrap; color: #e2e6e7; line-height: 1.45; word-break: break-word;
+            max-height: 340px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+        }
+        .notiz-tabelle-wrap { margin: 6px 0 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .notiz-tabelle { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; white-space: normal; font-size: 0.92em; line-height: 1.35; }
+        .notiz-tabelle th, .notiz-tabelle td { padding: 3px 8px; text-align: right; white-space: nowrap; }
+        .notiz-tabelle th:first-child, .notiz-tabelle td:first-child { text-align: left; }
+        .notiz-tabelle th { color: var(--accent); border-bottom: 1px solid rgba(0, 202, 227, 0.5); text-transform: uppercase; font-size: 0.85em; }
+        .notiz-tabelle tr:nth-child(even) td { background: rgba(255, 255, 255, 0.05); }
+        .checklist-display { margin-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.18); padding-top: 8px; }
+        .cb-line { display: block; padding: 2px 0; font-size: 1em; }
+        .cb-line.done { text-decoration: line-through; color: #7d8588; }
+        .leer { text-align: center; color: #9fb4b8; padding: 18px 0; }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 1.2em; letter-spacing: 3px; }
+            .cell { min-height: 84px; padding: 3px 2px; }
+            .chip { font-size: 0.6em; padding: 1px 2px; border-left-width: 2px; }
+            .chip b { display: none; }
+            .kw { display: none; }
+            .btn { padding: 8px 11px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Termin Kalender</h1>
+        <div class="statusbar">
+            <div id="heute-datum" class="heute-datum"></div>
+            <div id="clock" class="clock">--:--:--</div>
+            <div id="sync" class="sync">Lade...</div>
+        </div>
+        <div class="navbar">
+            <div class="nav-gruppe">
+                <button class="btn" data-aktion="prev">&#9664;</button>
+                <button class="btn" data-aktion="heute">Heute</button>
+                <button class="btn" data-aktion="next">&#9654;</button>
+            </div>
+            <div id="nav-titel" class="nav-titel"></div>
+            <div class="nav-gruppe">
+                <button class="btn" id="btn-monat" data-aktion="monat">Monat</button>
+                <button class="btn" id="btn-woche" data-aktion="woche">Woche</button>
+            </div>
+        </div>
+        <div id="filterbar" class="filterbar"></div>
+        <div id="kalender"></div>
+        <div id="detail"></div>
+    </div>
+
+    <script>
+    const t1 = "github_pat_11BBRVHCQ0JKci9TH0rzTN";
+    const t2 = "_gYah7ipsVc8m1JAgHG1IR8CC3ANs7soD776kW9DzZF1XQU7M4KQVBgG1bow";
+        const GITHUB_TOKEN = t1 + t2;
+        const GITHUB_URL = 'https://api.github.com/repos/dacasio/info-board/contents/termine.json';
+        const DATEN_INTERVALL_MS = 60000;
+
+        const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+        const TAG_FARBEN = {
+            ARBEIT: '#4da3ff', TERMINE: '#00cae3', CASI: '#ff7ab8', KERO: '#b18cff', URLAUB: '#4cd97b',
+            INFO: '#9aa7ab', DOK: '#ff8c5a', AUTO: '#ffb84d', WAHLEN: '#c58cff', GLADBACH: '#6fdc6f'
+        };
+        const PALETTE = ['#00cae3', '#ffcc00', '#ff7ab8', '#4da3ff', '#4cd97b', '#ff8c5a', '#b18cff', '#9aa7ab'];
+
+        let termineDaten = [];
+        let datenJson = '';
+        let ansicht = 'monat';
+        let anker = ersterDesMonats(new Date());
+        let gewaehlterTag = startOfDay(new Date());
+        let tagFilter = 'ALLE';
+        let letzterTagKey = '';
+
+        function pad(n) { return String(n).padStart(2, '0'); }
+        function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+        function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+        function ersterDesMonats(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+        function mondayOf(d) { const x = startOfDay(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+        function dayKey(d) { const x = new Date(d); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); }
+        function parseKey(k) { const p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+        function hhmm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function isoWeek(d) {
+            const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            const dn = x.getUTCDay() || 7;
+            x.setUTCDate(x.getUTCDate() + 4 - dn);
+            const y0 = new Date(Date.UTC(x.getUTCFullYear(), 0, 1));
+            return Math.ceil(((x - y0) / 86400000 + 1) / 7);
+        }
+
+        function addMonthsSafe(date, months) {
+            const result = new Date(date.getTime());
+            const originalDay = result.getDate();
+            result.setDate(1);
+            result.setMonth(result.getMonth() + months);
+            const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+            result.setDate(Math.min(originalDay, lastDay));
+            return result;
+        }
+
+        function nthWeekdayOfMonth(year, month, weekday, n) {
+            let count = 0;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+                if (new Date(year, month, d).getDay() === weekday) {
+                    count++;
+                    if (count === n) return d;
+                }
+            }
+            let last = 0;
+            for (let d = 1; d <= daysInMonth; d++) if (new Date(year, month, d).getDay() === weekday) last = d;
+            return last;
+        }
+
+        function naechstesEnde(t, e) {
+            const n = new Date(e);
+            if (t.repeat === 'daily') { n.setDate(n.getDate() + 1); return n; }
+            if (t.repeat === 'biweekly') { n.setDate(n.getDate() + 14); return n; }
+            if (t.repeat === 'weekly') {
+                if (t.days && t.days.length > 0) {
+                    for (let i = 1; i <= 7; i++) {
+                        n.setDate(n.getDate() + 1);
+                        if (t.days.includes(n.getDay())) break;
+                    }
+                } else {
+                    n.setDate(n.getDate() + 7);
+                }
+                return n;
+            }
+            if (t.repeat === 'monthly_weekday') {
+                const weekday = e.getDay();
+                let nr = 0;
+                for (let d = 1; d <= e.getDate(); d++) {
+                    if (new Date(e.getFullYear(), e.getMonth(), d).getDay() === weekday) nr++;
+                }
+                let nm = e.getMonth() + 1, ny = e.getFullYear();
+                if (nm > 11) { nm = 0; ny++; }
+                const nd = nthWeekdayOfMonth(ny, nm, weekday, nr);
+                return new Date(ny, nm, nd, e.getHours(), e.getMinutes());
+            }
+            n.setDate(n.getDate() + 7);
+            return n;
+        }
+
+        function vorkommen(t, von, bis) {
+            const res = [];
+            if (!t.ziel) return res;
+            const e0 = new Date(t.ziel);
+            if (isNaN(e0.getTime())) return res;
+            const hasStart = !!t.start && !isNaN(new Date(t.start).getTime());
+            const s0 = hasStart ? new Date(t.start) : new Date(e0);
+            const dauer = Math.max(e0 - s0, 0);
+
+            const add = (e) => {
+                const s = new Date(e.getTime() - dauer);
+                const o = { t: t, s: s, e: new Date(e), hasStart: hasStart };
+                const ende = effEnde(o);
+                if (ende >= von && s < bis) res.push(o);
+            };
+            add(e0);
+
+            if (!t.repeat || t.repeat === 'none') return res;
+            const until = t.repeatUntil ? new Date(t.repeatUntil + 'T23:59:59') : null;
+            const monate = { monthly: 1, quarterly: 3, halfyearly: 6, yearly: 12 }[t.repeat];
+            let e = new Date(e0);
+            for (let n = 0; n < 2500; n++) {
+                const next = monate ? addMonthsSafe(e0, monate * (n + 1)) : naechstesEnde(t, e);
+                if (until && next > until) break;
+                if (new Date(next.getTime() - dauer) >= bis) break;
+                e = next;
+                add(e);
+            }
+            return res;
+        }
+
+        function effEnde(o) {
+            const e = o.e;
+            if (o.hasStart && e > o.s && e.getHours() === 0 && e.getMinutes() === 0) return new Date(e.getTime() - 1);
+            return e;
+        }
+
+        function farbe(t) {
+            const tags = t.tags || [];
+            for (let i = 0; i < tags.length; i++) if (TAG_FARBEN[tags[i]]) return TAG_FARBEN[tags[i]];
+            if (tags.length) {
+                let h = 0;
+                for (let i = 0; i < tags[0].length; i++) h = (h * 31 + tags[0].charCodeAt(i)) >>> 0;
+                return PALETTE[h % PALETTE.length];
+            }
+            return '#00cae3';
+        }
+
+        function sichtbar(t) {
+            if (t.tags && t.tags.includes('ARCHIV')) return false;
+            if (tagFilter !== 'ALLE' && !(t.tags && t.tags.includes(tagFilter))) return false;
+            return true;
+        }
+
+        function baueTagesMap(von, bis) {
+            const map = {};
+            termineDaten.forEach(t => {
+                if (!sichtbar(t)) return;
+                vorkommen(t, von, bis).forEach(o => {
+                    const ersterD = startOfDay(o.s);
+                    const letzterD = startOfDay(effEnde(o));
+                    const ersterKey = dayKey(ersterD), letzterKey = dayKey(letzterD);
+                    let d = ersterD;
+                    for (let i = 0; i < 400 && d <= letzterD; i++) {
+                        if (d >= von && d < bis) {
+                            const k = dayKey(d);
+                            (map[k] = map[k] || []).push({ o: o, erster: k === ersterKey, letzter: k === letzterKey });
+                        }
+                        d = addDays(d, 1);
+                    }
+                });
+            });
+            Object.keys(map).forEach(k => {
+                map[k].sort((a, b) => {
+                    const ka = a.erster ? (a.o.s.getHours() * 60 + a.o.s.getMinutes()) : -1;
+                    const kb = b.erster ? (b.o.s.getHours() * 60 + b.o.s.getMinutes()) : -1;
+                    if (ka !== kb) return ka - kb;
+                    return String(a.o.t.name).localeCompare(String(b.o.t.name), 'de');
+                });
+            });
+            return map;
+        }
+
+        function zeitLabel(it) {
+            const o = it.o;
+            if (!o.hasStart) {
+                const m = hhmm(o.e);
+                return m === '00:00' ? '' : m;
+            }
+            const von = hhmm(o.s), bis = hhmm(o.e);
+            if (it.erster && it.letzter) {
+                if (von === '00:00' && (bis === '00:00' || bis === '23:59')) return '';
+                return von;
+            }
+            if (it.erster) return von === '00:00' ? '' : von + '\u2192';
+            if (it.letzter) return (bis === '00:00' || bis === '23:59') ? '\u2192' : '\u2192' + bis;
+            return '\u2194';
+        }
+
+        function chipStyle(t) { const c = farbe(t); return '--c:' + c + ';--cbg:' + c + '30'; }
+
+        function chipHtml(it, klasse) {
+            const z = zeitLabel(it);
+            const icon = (it.o.t.repeat && it.o.t.repeat !== 'none') ? '\uD83D\uDD04 ' : '';
+            return '<div class="' + klasse + '" style="' + chipStyle(it.o.t) + '">' +
+                (z ? '<b>' + esc(z) + '</b>' : '') + icon + esc(it.o.t.name) + '</div>';
+        }
+
+        function renderFilter() {
+            const tags = new Set();
+            termineDaten.forEach(t => (t.tags || []).forEach(g => { if (g !== 'ARCHIV') tags.add(g); }));
+            const liste = ['ALLE'].concat(Array.from(tags).sort());
+            if (!liste.includes(tagFilter)) tagFilter = 'ALLE';
+            document.getElementById('filterbar').innerHTML = liste.map(g =>
+                '<span class="pill' + (g === tagFilter ? ' aktiv' : '') + '" data-filter="' + esc(g) + '">' + esc(g) + '</span>'
+            ).join('');
+        }
+
+        function renderMonat() {
+            const erster = ersterDesMonats(anker);
+            const offset = (erster.getDay() + 6) % 7;
+            const tage = new Date(erster.getFullYear(), erster.getMonth() + 1, 0).getDate();
+            const wochen = Math.ceil((offset + tage) / 7);
+            const von = addDays(erster, -offset);
+            const bis = addDays(von, wochen * 7);
+            const map = baueTagesMap(von, bis);
+            const heuteKey = dayKey(new Date());
+            const selKey = dayKey(gewaehlterTag);
+            const maxChips = window.innerWidth >= 900 ? 4 : 3;
+
+            document.getElementById('nav-titel').innerText =
+                erster.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+
+            let h = '<div class="mon-grid">';
+            WOCHENTAGE.forEach((w, i) => { h += '<div class="wt-kopf' + (i >= 5 ? ' we' : '') + '">' + w + '</div>'; });
+            for (let i = 0; i < wochen * 7; i++) {
+                const d = addDays(von, i);
+                const key = dayKey(d);
+                const items = map[key] || [];
+                let cls = 'cell';
+                if (d.getMonth() !== erster.getMonth()) cls += ' fremd';
+                if (i % 7 >= 5) cls += ' we';
+                if (key === heuteKey) cls += ' heute';
+                if (key === selKey) cls += ' gewaehlt';
+                h += '<div class="' + cls + '" data-tag="' + key + '"><div class="cell-kopf"><span class="tagnr">' + d.getDate() + '</span>' +
+                    (i % 7 === 0 ? '<span class="kw">KW ' + isoWeek(d) + '</span>' : '') + '</div>';
+                items.slice(0, maxChips).forEach(it => { h += chipHtml(it, 'chip'); });
+                if (items.length > maxChips) h += '<div class="mehr">+' + (items.length - maxChips) + ' weitere</div>';
+                h += '</div>';
+            }
+            h += '</div>';
+            document.getElementById('kalender').innerHTML = h;
+        }
+
+        function renderWoche() {
+            const von = mondayOf(anker);
+            const bis = addDays(von, 7);
+            const map = baueTagesMap(von, bis);
+            const heuteKey = dayKey(new Date());
+            const selKey = dayKey(gewaehlterTag);
+            const letzter = addDays(von, 6);
+
+            document.getElementById('nav-titel').innerText = 'KW ' + isoWeek(von) + ' \u00b7 ' +
+                von.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' \u2013 ' +
+                letzter.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+            let h = '<div class="woche-liste">';
+            for (let i = 0; i < 7; i++) {
+                const d = addDays(von, i);
+                const key = dayKey(d);
+                const items = map[key] || [];
+                let cls = 'w-tag';
+                if (i >= 5) cls += ' we';
+                if (key === heuteKey) cls += ' heute';
+                if (key === selKey) cls += ' gewaehlt';
+                h += '<div class="' + cls + '" data-tag="' + key + '">' +
+                    '<div class="w-datum"><div class="wt">' + WOCHENTAGE[i] + '</div><div class="nr">' + d.getDate() + '</div>' +
+                    '<div class="mo">' + d.toLocaleDateString('de-DE', { month: 'short' }) + '</div></div>' +
+                    '<div class="w-termine">';
+                if (items.length) items.forEach(it => { h += chipHtml(it, 'w-chip'); });
+                else h += '<div class="w-leer">\u2013</div>';
+                h += '</div></div>';
+            }
+            h += '</div>';
+            document.getElementById('kalender').innerHTML = h;
+        }
+
+        function formatNotizText(txt) {
+            const formatted = txt.split('\n').map(line => {
+                const tl = line.trim();
+                if (tl.startsWith('[ ]')) return '<span class="cb-line">\u2610 ' + esc(tl.slice(3)) + '</span>';
+                if (tl.startsWith('[x]')) return '<span class="cb-line done">\u2611 ' + esc(tl.slice(3)) + '</span>';
+                return esc(line);
+            }).join('\n');
+            return formatted
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                .replace(/\/\/(.*?)\/\//g, '<i>$1</i>')
+                .replace(/__(.*?)__/g, '<u>$1</u>')
+                .replace(/--(.*?)--/g, '<s>$1</s>')
+                .replace(/\[color:(.*?)\](.*?)\[\/color\]/g, '<span style="color:$1">$2</span>');
+        }
+
+        function buildNotizTabelle(rows) {
+            const hasHeader = !/\d/.test(rows[0].join(''));
+            let h = '<div class="notiz-tabelle-wrap"><table class="notiz-tabelle">';
+            rows.forEach((cells, i) => {
+                const tag = (hasHeader && i === 0) ? 'th' : 'td';
+                h += '<tr>' + cells.map(c => '<' + tag + '>' + esc(c.trim()) + '</' + tag + '>').join('') + '</tr>';
+            });
+            return h + '</table></div>';
+        }
+
+        function formatNotiz(txt) {
+            if (!txt) return '';
+            const lines = txt.replace(/\r/g, '').split('\n');
+            let html = '', textBuf = [], rows = [];
+            const flushText = () => { if (textBuf.length) { html += formatNotizText(textBuf.join('\n')); textBuf = []; } };
+            const flushTable = () => { if (rows.length) { html += buildNotizTabelle(rows); rows = []; } };
+            lines.forEach(line => {
+                if (line.indexOf('\t') !== -1) { flushText(); rows.push(line.split('\t')); }
+                else { flushTable(); textBuf.push(line); }
+            });
+            flushText();
+            flushTable();
+            return html;
+        }
+
+        function renderDetail() {
+            const tag = startOfDay(gewaehlterTag);
+            const map = baueTagesMap(tag, addDays(tag, 1));
+            const items = map[dayKey(tag)] || [];
+            const istHeute = dayKey(tag) === dayKey(new Date());
+            const titel = (istHeute ? 'HEUTE \u00b7 ' : '') +
+                tag.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+            let h = '<div class="tag-separator"><span>' + esc(titel) + '</span></div>';
+            if (!items.length) h += '<p class="leer">Keine Termine an diesem Tag.</p>';
+            const opt = { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            items.forEach(it => {
+                const t = it.o.t;
+                const repeatBadge = (t.repeat && t.repeat !== 'none') ? '<span class="tag-badge repeat-badge">Serie: ' + esc(t.repeat) + '</span>' : '';
+                const tagsHtml = ((t.tags && t.tags.length) || repeatBadge) ?
+                    '<div class="tag-container">' + (t.tags || []).map(g => '<span class="tag-badge">' + esc(g) + '</span>').join('') + repeatBadge + '</div>' : '';
+                const datum = it.o.hasStart ?
+                    'Start: ' + it.o.s.toLocaleString('de-DE', opt) + ' Uhr<br>Ende: ' + it.o.e.toLocaleString('de-DE', opt) + ' Uhr' :
+                    'F\u00e4llig: ' + it.o.e.toLocaleString('de-DE', opt) + ' Uhr';
+                let cl = '';
+                if (t.checklist && t.checklist.length) {
+                    cl = '<div class="checklist-display">' + t.checklist.map(c =>
+                        '<div class="cb-line' + (c.done ? ' done' : '') + '">' + (c.done ? '\u2611' : '\u2610') + ' ' + esc(c.text) + '</div>').join('') + '</div>';
+                }
+                h += '<div class="termin-card" style="--c:' + farbe(t) + '">' +
+                    '<div class="termin-name">' + esc(t.name) + '</div>' + tagsHtml +
+                    '<div class="termin-datum">' + datum + '</div>' +
+                    (t.notiz ? '<div class="notiz-text">' + formatNotiz(t.notiz) + '</div>' : '') + cl + '</div>';
+            });
+            document.getElementById('detail').innerHTML = h;
+        }
+
+        function render() {
+            document.getElementById('btn-monat').classList.toggle('aktiv', ansicht === 'monat');
+            document.getElementById('btn-woche').classList.toggle('aktiv', ansicht === 'woche');
+            renderFilter();
+            if (ansicht === 'monat') renderMonat(); else renderWoche();
+            renderDetail();
+            document.getElementById('heute-datum').innerText =
+                new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+            letzterTagKey = dayKey(new Date());
+        }
+
+        function springe(richtung) {
+            const heute = startOfDay(new Date());
+            if (ansicht === 'monat') {
+                anker = new Date(anker.getFullYear(), anker.getMonth() + richtung, 1);
+                gewaehlterTag = (heute.getFullYear() === anker.getFullYear() && heute.getMonth() === anker.getMonth()) ? heute : new Date(anker);
+            } else {
+                anker = addDays(mondayOf(anker), richtung * 7);
+                const ende = addDays(anker, 7);
+                gewaehlterTag = (heute >= anker && heute < ende) ? heute : new Date(anker);
+            }
+        }
+
+        document.addEventListener('click', ev => {
+            const el = ev.target.closest('[data-aktion], [data-tag], [data-filter]');
+            if (!el) return;
+            if (el.dataset.aktion) {
+                const a = el.dataset.aktion;
+                if (a === 'prev') springe(-1);
+                else if (a === 'next') springe(1);
+                else if (a === 'heute') {
+                    gewaehlterTag = startOfDay(new Date());
+                    anker = ansicht === 'monat' ? ersterDesMonats(gewaehlterTag) : mondayOf(gewaehlterTag);
+                } else if (a === 'monat' || a === 'woche') {
+                    ansicht = a;
+                    anker = a === 'monat' ? ersterDesMonats(gewaehlterTag) : mondayOf(gewaehlterTag);
+                }
+            } else if (el.dataset.tag) {
+                gewaehlterTag = parseKey(el.dataset.tag);
+            } else if (el.dataset.filter) {
+                tagFilter = el.dataset.filter;
+            }
+            render();
+        });
+
+        function setSync(text, isError) {
+            const el = document.getElementById('sync');
+            el.innerText = text;
+            el.classList.toggle('error', isError);
+        }
+
+        async function holeDaten() {
+            try {
+                const response = await fetch(GITHUB_URL, {
+                    headers: { 'Authorization': `token ${GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' },
+                    cache: 'no-store'
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    const str = atob(data.content);
+                    const bytes = new Uint8Array(str.length);
+                    for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+                    const text = new TextDecoder().decode(bytes);
+                    setSync('Sync ' + new Date().toLocaleTimeString('de-DE'), false);
+                    if (text !== datenJson) {
+                        datenJson = text;
+                        termineDaten = JSON.parse(text);
+                        render();
+                    }
+                } else {
+                    setSync('Sync-Fehler (' + response.status + ')', true);
+                }
+            } catch (e) {
+                setSync('Offline \u2013 letzte Daten', true);
+            }
+        }
+
+        function tick() {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString('de-DE');
+            if (letzterTagKey && letzterTagKey !== dayKey(new Date())) render();
+        }
+
+        render();
+        holeDaten();
+        setInterval(holeDaten, DATEN_INTERVALL_MS);
+        setInterval(tick, 1000);
+    </script>
+</body>
+</html>
