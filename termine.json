@@ -2366,5 +2366,18 @@
         "days": [],
         "notiz": "Shanghai: CVE-2026-0342 durch aktives SAML am GP-Gateway betroffen; Gateway deaktiviert. 11.2.10-h20 GW danach aktivieren.",
         "checklist": []
+    },
+    {
+        "name": "Pause",
+        "start": "2026-12-15T13:30",
+        "ziel": "2026-12-15T14:30",
+        "tags": [
+            "ARBEIT"
+        ],
+        "repeat": "daily",
+        "repeatUntil": "2026-12-17",
+        "days": [],
+        "notiz": "",
+        "checklist": []
     }
 ]
