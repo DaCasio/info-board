@@ -2386,5 +2386,19 @@
         "days": [],
         "notiz": "Shanghai: CVE-2026-0342 durch aktives SAML am GP-Gateway betroffen; Gateway deaktiviert. 11.2.10-h20 - Verfügbarkeit am 17.12. prüfen; HA-Rückschwenk beachten.",
         "checklist": []
+    },
+    {
+        "name": "00 Brrg Panorama ",
+        "start": "2026-12-15T09:00",
+        "ziel": "2026-12-15T10:45",
+        "tags": [
+            "ARBEIT",
+            "UPD"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "11.2.10-h20",
+        "checklist": []
     }
 ]
