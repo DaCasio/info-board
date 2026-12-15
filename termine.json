@@ -2221,7 +2221,7 @@
         "checklist": [
             {
                 "text": "ch02",
-                "done": true
+                "done": false
             },
             {
                 "text": "fr02",
