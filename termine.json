@@ -2217,7 +2217,7 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "checken",
+        "notiz": "",
         "checklist": [
             {
                 "text": "ds01",
