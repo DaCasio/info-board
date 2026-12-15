@@ -2032,7 +2032,9 @@
         "start": null,
         "ziel": "2027-01-01T10:00",
         "tags": [
-            "CASI"
+            "CASI",
+            "KERO",
+            "INFO"
         ],
         "repeat": "none",
         "repeatUntil": null,
