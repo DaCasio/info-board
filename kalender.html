@@ -25,6 +25,7 @@
             font-family: inherit; text-transform: uppercase; -webkit-tap-highlight-color: transparent;
         }
         .sentinel { height: 1px; }
+        #kalender, #liste { overflow-anchor: none; }
 
         #ansicht-tag { display: none; }
         body.tag-modus #ansicht-tag { display: block; }
@@ -392,6 +393,13 @@
             return state;
         }
 
+        // Fuehrt einen Neuaufbau aus und stellt danach die Scrollposition wieder her
+        function behalteScroll(fn) {
+            const y = window.scrollY || window.pageYOffset || 0;
+            fn();
+            window.scrollTo(0, y);
+        }
+
         /* ---------- Wochenansicht ---------- */
         function baueTagesMap(von, bis, serieBis) {
             const map = {};
@@ -660,27 +668,35 @@
         }
 
         /* ---------- Steuerung ---------- */
-        function zeige(neu) {
+        function zeige(neu, nachOben) {
             modus = neu;
             document.body.classList.toggle('tag-modus', neu === 'tag');
-            if (dirty[neu]) {
-                if (neu === 'tag') renderTag(false); else renderWoche(false);
-                dirty[neu] = false;
-            } else if (neu === 'tag') {
-                tickCountdowns();
+            const zeichne = () => {
+                if (dirty[neu]) {
+                    if (neu === 'tag') renderTag(true); else renderWoche(true);
+                    dirty[neu] = false;
+                } else if (neu === 'tag') {
+                    tickCountdowns();
+                }
+            };
+            if (nachOben) {
+                if (dirty[neu]) { if (neu === 'tag') renderTag(false); else renderWoche(false); dirty[neu] = false; }
+                else if (neu === 'tag') tickCountdowns();
+                window.scrollTo(0, 0);
+            } else {
+                behalteScroll(zeichne);
             }
-            window.scrollTo(0, 0);
         }
 
         function neuZeichnen() {
             dirty = { woche: true, tag: true };
-            zeige(modus);
+            zeige(modus, false);
         }
 
         document.addEventListener('click', ev => {
             const el = ev.target.closest('[data-aktion]');
             if (!el) return;
-            zeige(el.dataset.aktion === 'tag' ? 'tag' : 'woche');
+            zeige(el.dataset.aktion === 'tag' ? 'tag' : 'woche', true);
         });
 
         function setSync(text, isError) {
@@ -725,15 +741,15 @@
             }
             letzterTagKey = key;
             if (sekunden % LAYOUT_INTERVALL_S === 0) {
-                if (modus === 'tag') { renderTag(true); dirty.woche = true; }
-                else { renderWoche(true); dirty.tag = true; }
+                if (modus === 'tag') { behalteScroll(() => renderTag(true)); dirty.woche = true; }
+                else { behalteScroll(() => renderWoche(true)); dirty.tag = true; }
             } else if (modus === 'tag') {
                 tickCountdowns();
             }
         }
 
         letzterTagKey = dayKey(new Date());
-        zeige('woche');
+        zeige('woche', true);
         holeDaten();
         setInterval(holeDaten, DATEN_INTERVALL_MS);
         setInterval(tick, 1000);
