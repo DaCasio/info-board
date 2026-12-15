@@ -2245,19 +2245,19 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "",
+        "notiz": "checken",
         "checklist": [
             {
                 "text": "ch01",
-                "done": true
+                "done": false
             },
             {
                 "text": "fr01",
-                "done": true
+                "done": false
             },
             {
                 "text": "hd01",
-                "done": true
+                "done": false
             }
         ]
     },
