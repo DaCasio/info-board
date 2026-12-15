@@ -2310,7 +2310,7 @@
         "checklist": [
             {
                 "text": "SH01-a",
-                "done": false
+                "done": true
             },
             {
                 "text": "----------",
