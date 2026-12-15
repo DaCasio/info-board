@@ -2221,7 +2221,24 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "11.2.10-h20",
-        "checklist": []
+        "checklist": [
+            {
+                "text": "ds02-p",
+                "done": false
+            },
+            {
+                "text": "gr02-p",
+                "done": false
+            },
+            {
+                "text": "ds01-a",
+                "done": false
+            },
+            {
+                "text": "gr01-a",
+                "done": false
+            }
+        ]
     },
     {
         "name": "02 CH / FR / HD: passive Firewalls",
