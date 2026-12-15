@@ -2273,7 +2273,20 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "11.2.10-h20",
-        "checklist": []
+        "checklist": [
+            {
+                "text": "ch02",
+                "done": false
+            },
+            {
+                "text": "fr02",
+                "done": false
+            },
+            {
+                "text": "hd02 ",
+                "done": false
+            }
+        ]
     },
     {
         "name": "05 MU / NU / HA / ST: passive Firewalls",
