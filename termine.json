@@ -2414,6 +2414,10 @@
             {
                 "text": "GP Portal reaktivieren",
                 "done": false
+            },
+            {
+                "text": "VPN wieder auf SH01, nur dort geht VPN",
+                "done": false
             }
         ]
     },
