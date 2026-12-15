@@ -2370,7 +2370,8 @@
         "start": null,
         "ziel": "2026-12-16T09:00",
         "tags": [
-            "INFO CASI"
+            "INFO",
+            "CASI"
         ],
         "repeat": "none",
         "repeatUntil": null,
