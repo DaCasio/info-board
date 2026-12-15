@@ -2009,7 +2009,7 @@
             "ARBEIT"
         ],
         "repeat": "biweekly",
-        "repeatUntil": null,
+        "repeatUntil": "2027-01-05",
         "days": [],
         "notiz": "",
         "checklist": []
