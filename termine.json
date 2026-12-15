@@ -2331,7 +2331,7 @@
             "ARBEIT"
         ],
         "repeat": "weekly",
-        "repeatUntil": null,
+        "repeatUntil": "2027-01-05",
         "days": [
             1,
             2,
