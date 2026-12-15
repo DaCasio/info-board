@@ -2420,7 +2420,7 @@
         "checklist": [
             {
                 "text": "Montag",
-                "done": false
+                "done": true
             },
             {
                 "text": "Dienstag",
