@@ -245,7 +245,7 @@
             "ARBEIT"
         ],
         "repeat": "weekly",
-        "repeatUntil": null,
+        "repeatUntil": "2026-12-31",
         "days": [
             5
         ],
