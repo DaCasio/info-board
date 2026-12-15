@@ -2235,7 +2235,20 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "11.2.10-h20",
-        "checklist": []
+        "checklist": [
+            {
+                "text": "ch01",
+                "done": false
+            },
+            {
+                "text": "fr01",
+                "done": false
+            },
+            {
+                "text": "hd01",
+                "done": false
+            }
+        ]
     },
     {
         "name": "03 CH / FR / HD: aktive Firewalls",
