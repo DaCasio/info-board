@@ -2217,14 +2217,14 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "a checken",
+        "notiz": "checken",
         "checklist": [
             {
-                "text": "ds01-a",
+                "text": "ds01",
                 "done": false
             },
             {
-                "text": "gr01-a",
+                "text": "gr01",
                 "done": false
             }
         ]
