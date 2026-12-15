@@ -2225,11 +2225,11 @@
             },
             {
                 "text": "fr02",
-                "done": true
+                "done": false
             },
             {
                 "text": "hd02 ",
-                "done": true
+                "done": false
             }
         ]
     },
