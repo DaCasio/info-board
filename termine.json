@@ -2224,7 +2224,7 @@
         "checklist": [
             {
                 "text": "ds02-p",
-                "done": false
+                "done": true
             },
             {
                 "text": "gr02-p",
