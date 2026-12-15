@@ -2220,14 +2220,6 @@
         "notiz": "p checken",
         "checklist": [
             {
-                "text": "ds02-p",
-                "done": true
-            },
-            {
-                "text": "gr02-p",
-                "done": true
-            },
-            {
                 "text": "ds01-a",
                 "done": false
             },
