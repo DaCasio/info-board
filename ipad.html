@@ -123,6 +123,103 @@
         let termineDaten = [];
         let letzterTagKey = '';
 
+        // ---- Serien: Folgetermine bis zum Enddatum erzeugen ----
+        function serieFmt(d) {
+            const p = n => String(n).padStart(2, '0');
+            return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+        }
+
+        function serieAddDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+
+        function serieNthWeekday(year, month, weekday, n) {
+            let count = 0;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+                if (new Date(year, month, d).getDay() === weekday) {
+                    count++;
+                    if (count === n) return d;
+                }
+            }
+            let last = 0;
+            for (let d = 1; d <= daysInMonth; d++) if (new Date(year, month, d).getDay() === weekday) last = d;
+            return last;
+        }
+
+        function serieNaechstesEnde(t, e) {
+            const n = new Date(e);
+            if (t.repeat === 'daily') { n.setDate(n.getDate() + 1); return n; }
+            if (t.repeat === 'biweekly') { n.setDate(n.getDate() + 14); return n; }
+            if (t.repeat === 'weekly') {
+                if (t.days && t.days.length > 0) {
+                    for (let i = 1; i <= 7; i++) {
+                        n.setDate(n.getDate() + 1);
+                        if (t.days.includes(n.getDay())) break;
+                    }
+                } else {
+                    n.setDate(n.getDate() + 7);
+                }
+                return n;
+            }
+            if (t.repeat === 'monthly_weekday') {
+                const weekday = e.getDay();
+                let nr = 0;
+                for (let d = 1; d <= e.getDate(); d++) {
+                    if (new Date(e.getFullYear(), e.getMonth(), d).getDay() === weekday) nr++;
+                }
+                let nm = e.getMonth() + 1, ny = e.getFullYear();
+                if (nm > 11) { nm = 0; ny++; }
+                return new Date(ny, nm, serieNthWeekday(ny, nm, weekday, nr), e.getHours(), e.getMinutes());
+            }
+            n.setDate(n.getDate() + 7);
+            return n;
+        }
+
+        function serieIst(t) { return t.repeat && t.repeat !== 'none' && t.ziel; }
+
+        function serieHorizont(liste, heute) {
+            let max = new Date(heute.getFullYear(), 11, 31);
+            liste.forEach(t => {
+                if (!t.ziel) return;
+                let e = new Date(t.ziel);
+                if (serieIst(t)) {
+                    if (!t.repeatUntil) return;
+                    e = new Date(t.repeatUntil + 'T23:59:59');
+                }
+                if (!isNaN(e.getTime()) && e > max) max = e;
+            });
+            const tagEnde = new Date(max);
+            tagEnde.setHours(0, 0, 0, 0);
+            return serieAddDays(tagEnde, 1);
+        }
+
+        function erweitereSerien(liste) {
+            const heute = new Date();
+            heute.setHours(0, 0, 0, 0);
+            const bis = serieHorizont(liste, heute);
+            const out = [];
+            liste.forEach(t => {
+                out.push(t);
+                if (!serieIst(t)) return;
+                const e0 = new Date(t.ziel);
+                if (isNaN(e0.getTime())) return;
+                const hasStart = !!t.start && !isNaN(new Date(t.start).getTime());
+                const dauer = hasStart ? Math.max(e0 - new Date(t.start), 0) : 0;
+                const until = t.repeatUntil ? new Date(t.repeatUntil + 'T23:59:59') : null;
+                const monate = { monthly: 1, quarterly: 3, halfyearly: 6, yearly: 12 }[t.repeat];
+                let e = new Date(e0);
+                for (let n = 0; n < 20000; n++) {
+                    const next = monate ? addMonthsSafe(e0, monate * (n + 1)) : serieNaechstesEnde(t, e);
+                    if (until && next > until) break;
+                    if (new Date(next.getTime() - dauer) >= bis) break;
+                    e = next;
+                    const kopie = Object.assign({}, t, { ziel: serieFmt(e), notiz: '', checklist: [] });
+                    if (hasStart) kopie.start = serieFmt(new Date(e.getTime() - dauer));
+                    out.push(kopie);
+                }
+            });
+            return out;
+        }
+
         async function holeDaten() {
             try {
                 const response = await fetch(GITHUB_URL, {
@@ -243,8 +340,9 @@
             const jetzt = new Date();
             letzterTagKey = getDayKey(jetzt);
 
-            const sichtbareTermine = termineDaten.filter(t => !t.tags || !t.tags.includes('ARCHIV'));
-            counterDiv.innerText = 'AKTIVE TERMINE: ' + sichtbareTermine.length;
+            const echteTermine = termineDaten.filter(t => !t.tags || !t.tags.includes('ARCHIV'));
+            counterDiv.innerText = 'AKTIVE TERMINE: ' + echteTermine.length;
+            const sichtbareTermine = erweitereSerien(echteTermine);
 
             sichtbareTermine.sort((a, b) => {
                 const timeA = (a.start && jetzt < new Date(a.start)) ? new Date(a.start) : new Date(a.ziel);
