@@ -2217,15 +2217,15 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "",
+        "notiz": "p checken",
         "checklist": [
             {
                 "text": "ds02-p",
-                "done": true
+                "done": false
             },
             {
                 "text": "gr02-p",
-                "done": true
+                "done": false
             },
             {
                 "text": "ds01-a",
