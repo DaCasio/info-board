@@ -469,7 +469,7 @@
             return h + '</div></div>';
         }
 
-        function renderWoche() {
+        function renderWoche(behalten) {
             const jetzt = new Date();
             const von = startOfDay(jetzt);
             const bis = horizontEnde(von);
@@ -486,7 +486,7 @@
             }
             const kal = document.getElementById('kalender');
             if (!tage.length) { kal.innerHTML = '<p class="leer">Keine anstehenden Termine.</p>'; return; }
-            listeWoche = lazyListe(kal, tage, tagHtml, 0, listeWoche);
+            listeWoche = lazyListe(kal, tage, tagHtml, behalten ? listeWoche && listeWoche.idx : 0, listeWoche);
         }
 
         /* ---------- Tagesansicht ---------- */
@@ -664,7 +664,7 @@
             modus = neu;
             document.body.classList.toggle('tag-modus', neu === 'tag');
             if (dirty[neu]) {
-                if (neu === 'tag') renderTag(false); else renderWoche();
+                if (neu === 'tag') renderTag(false); else renderWoche(false);
                 dirty[neu] = false;
             } else if (neu === 'tag') {
                 tickCountdowns();
@@ -724,9 +724,11 @@
                 return;
             }
             letzterTagKey = key;
-            if (modus === 'tag') {
-                if (sekunden % LAYOUT_INTERVALL_S === 0) renderTag(true);
-                else tickCountdowns();
+            if (sekunden % LAYOUT_INTERVALL_S === 0) {
+                if (modus === 'tag') { renderTag(true); dirty.woche = true; }
+                else { renderWoche(true); dirty.tag = true; }
+            } else if (modus === 'tag') {
+                tickCountdowns();
             }
         }
 
