@@ -2210,30 +2210,6 @@
         "checklist": []
     },
     {
-        "name": "CH - FR - HD",
-        "start": "2026-12-15T12:00",
-        "ziel": "2026-12-15T13:00",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": [
-            {
-                "text": "ch02",
-                "done": false
-            },
-            {
-                "text": "fr02",
-                "done": false
-            },
-            {
-                "text": "hd02 ",
-                "done": false
-            }
-        ]
-    },
-    {
         "name": "05 MU / NU / HA / ST: passive Firewalls",
         "start": "2026-12-16T09:00",
         "ziel": "2026-12-16T10:30",
