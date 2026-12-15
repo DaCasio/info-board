@@ -2218,12 +2218,7 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "",
-        "checklist": [
-            {
-                "text": "ds01",
-                "done": false
-            }
-        ]
+        "checklist": []
     },
     {
         "name": "03 CH / FR / HD: aktive Firewalls",
