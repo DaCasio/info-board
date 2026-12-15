@@ -2249,7 +2249,7 @@
         "checklist": [
             {
                 "text": "ch01",
-                "done": false
+                "done": true
             },
             {
                 "text": "fr01",
