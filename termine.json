@@ -2334,7 +2334,7 @@
         "checklist": []
     },
     {
-        "name": "04 - SH - 1-p - 2-a",
+        "name": "04 - SH - 1-a - 2-p",
         "start": "2026-12-15T15:00",
         "ziel": "2026-12-15T17:00",
         "tags": [],
@@ -2344,11 +2344,11 @@
         "notiz": "",
         "checklist": [
             {
-                "text": "SH02-p",
+                "text": "SH01-a",
                 "done": false
             },
             {
-                "text": "SH01-a",
+                "text": "SH02-p",
                 "done": false
             },
             {
