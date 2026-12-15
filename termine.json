@@ -2428,7 +2428,7 @@
             "INFO CASI"
         ],
         "repeat": "daily",
-        "repeatUntil": null,
+        "repeatUntil": "2026-12-31",
         "days": [],
         "notiz": "",
         "checklist": [
