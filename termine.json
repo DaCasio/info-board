@@ -2468,9 +2468,7 @@
         "name": "Pause / Streu holen",
         "start": "2026-12-15T13:30",
         "ziel": "2026-12-15T14:30",
-        "tags": [
-            "INFO"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
