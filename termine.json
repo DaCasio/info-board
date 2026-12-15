@@ -2228,7 +2228,7 @@
             },
             {
                 "text": "gr02-p",
-                "done": false
+                "done": true
             },
             {
                 "text": "ds01-a",
@@ -2255,7 +2255,7 @@
         "checklist": [
             {
                 "text": "ch01",
-                "done": false
+                "done": true
             },
             {
                 "text": "fr01",
