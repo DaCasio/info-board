@@ -273,7 +273,7 @@
             "ARBEIT"
         ],
         "repeat": "monthly_weekday",
-        "repeatUntil": null,
+        "repeatUntil": "2027-01-05",
         "days": [],
         "notiz": "",
         "checklist": []
