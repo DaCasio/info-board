@@ -2238,30 +2238,6 @@
         ]
     },
     {
-        "name": "02 CH / FR / HD: passive Firewalls",
-        "start": "2026-12-15T09:00",
-        "ziel": "2026-12-15T10:15",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "checken",
-        "checklist": [
-            {
-                "text": "ch01",
-                "done": true
-            },
-            {
-                "text": "fr01",
-                "done": true
-            },
-            {
-                "text": "hd01",
-                "done": true
-            }
-        ]
-    },
-    {
         "name": "03 CH / FR / HD: aktive Firewalls",
         "start": "2026-12-15T12:00",
         "ziel": "2026-12-15T13:30",
