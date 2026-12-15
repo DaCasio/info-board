@@ -2217,19 +2217,19 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "11.2.10-h20",
+        "notiz": "",
         "checklist": [
             {
                 "text": "ch02",
-                "done": false
+                "done": true
             },
             {
                 "text": "fr02",
-                "done": false
+                "done": true
             },
             {
                 "text": "hd02 ",
-                "done": false
+                "done": true
             }
         ]
     },
