@@ -2282,24 +2282,7 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "11.2.10-h20",
-        "checklist": [
-            {
-                "text": "HA",
-                "done": false
-            },
-            {
-                "text": "MU",
-                "done": false
-            },
-            {
-                "text": "NU",
-                "done": false
-            },
-            {
-                "text": "ST",
-                "done": false
-            }
-        ]
+        "checklist": []
     },
     {
         "name": "09 OR / MADC / PL / MA: aktive Firewalls",
