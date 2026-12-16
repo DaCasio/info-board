@@ -2208,12 +2208,8 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "FWMU-TMP01 OK\nFWNU02 down\nFWST01 down\nggf normal, ggf MU untypisch",
+        "notiz": "FWNU02 down\nFWST01 down",
         "checklist": [
-            {
-                "text": "MU",
-                "done": false
-            },
             {
                 "text": "NU",
                 "done": false
