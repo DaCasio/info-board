@@ -2201,7 +2201,7 @@
         "checklist": []
     },
     {
-        "name": "05 MU / NU / HA / ST: passive Firewalls",
+        "name": "05 MU-NU-HA-ST: passive Firewalls",
         "start": "2026-12-16T09:00",
         "ziel": "2026-12-16T10:30",
         "tags": [
