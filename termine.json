@@ -2395,5 +2395,19 @@
         "days": [],
         "notiz": "Garmin GPS mitnehmen\nUm 11 Uhr dasein",
         "checklist": []
+    },
+    {
+        "name": "Garmin laden",
+        "start": null,
+        "ziel": "2026-12-19T11:00",
+        "tags": [
+            "TERMINE",
+            "CASI"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "Garmin GPS laden",
+        "checklist": []
     }
 ]
