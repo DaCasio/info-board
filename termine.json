@@ -2267,7 +2267,7 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "11.2.13-h7\n\nDirekt Aktive FW machen, danach Passive damit der Rückschwenk zur Aktiven gemacht wird - Nur dort geht VPN - prüfen",
+        "notiz": "11.2.13-h7\n\nDirekt Aktive FW machen, danach Passive damit der Rückschwenk zur Aktiven gemacht wird - Nur dort geht VPN - prüfen\nFRA-1 Aktive\nFRA-2 Passive",
         "checklist": []
     },
     {
