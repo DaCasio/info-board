@@ -2215,7 +2215,7 @@
         "checklist": [
             {
                 "text": "PA-440-FRA-2 UPD",
-                "done": false
+                "done": true
             },
             {
                 "text": "PA-440-FRA-1 UPD",
