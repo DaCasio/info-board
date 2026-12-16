@@ -2208,12 +2208,8 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "FWNU02 down\nFWST01 down",
+        "notiz": "FWST01 down",
         "checklist": [
-            {
-                "text": "NU",
-                "done": false
-            },
             {
                 "text": "ST",
                 "done": false
