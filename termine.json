@@ -2215,7 +2215,7 @@
         "checklist": []
     },
     {
-        "name": "08 OR / MADC / PL / MA: passive Firewalls",
+        "name": "08 MADC - MA - OR - PL: passive Firewalls",
         "start": "2026-12-17T09:00",
         "ziel": "2026-12-17T10:30",
         "tags": [
