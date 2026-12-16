@@ -2208,21 +2208,8 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "FRA-1 Aktive Nur dort geht VPN - prüfen\nFRA-2 Passive",
-        "checklist": [
-            {
-                "text": "Vor schwenk PA-440-FRA-1 TSF passive ziehen",
-                "done": true
-            },
-            {
-                "text": "Vor schwenk PA-440-FRA-2 TSF active ziehen",
-                "done": true
-            },
-            {
-                "text": "Nach schwenk PA-440-FRA-1 TSF active ziehen",
-                "done": true
-            }
-        ]
+        "notiz": "",
+        "checklist": []
     },
     {
         "name": "08 MADC - MA - OR - PL: passive Firewalls",
