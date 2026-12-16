@@ -2208,12 +2208,8 @@
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
-        "notiz": "Bei HA auf ae1 schauen, diese sind auf FWHA01 aktuell down\nFWMU-TMP01 OK\nFWNU02 down\nFWST01 down\nggf normal, ggf MU untypisch",
+        "notiz": "FWMU-TMP01 OK\nFWNU02 down\nFWST01 down\nggf normal, ggf MU untypisch",
         "checklist": [
-            {
-                "text": "HA",
-                "done": false
-            },
             {
                 "text": "MU",
                 "done": false
