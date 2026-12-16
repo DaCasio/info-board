@@ -2204,10 +2204,7 @@
         "name": "FFM: Aktive > Passive und zurück",
         "start": "2026-12-16T15:00",
         "ziel": "2026-12-16T16:30",
-        "tags": [
-            "ARBEIT",
-            "UPD"
-        ],
+        "tags": [],
         "repeat": "none",
         "repeatUntil": null,
         "days": [],
