@@ -2212,7 +2212,24 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "11.2.13-h7\n\nDirekt Aktive FW machen, danach Passive damit der Rückschwenk zur Aktiven gemacht wird - Nur dort geht VPN - prüfen\nFRA-1 Aktive\nFRA-2 Passive",
-        "checklist": []
+        "checklist": [
+            {
+                "text": "PA-440-FRA-2 UPD",
+                "done": false
+            },
+            {
+                "text": "PA-440-FRA-1 UPD",
+                "done": false
+            },
+            {
+                "text": "Vor schwenk PA-440-FRA-1 TSF passive ziehen",
+                "done": false
+            },
+            {
+                "text": "Nach schwenk PA-440-FRA-1 TSF active ziehen",
+                "done": false
+            }
+        ]
     },
     {
         "name": "08 MADC - MA - OR - PL: passive Firewalls",
