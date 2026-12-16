@@ -2212,7 +2212,7 @@
         "checklist": [
             {
                 "text": "HA",
-                "done": false
+                "done": true
             },
             {
                 "text": "MU",
