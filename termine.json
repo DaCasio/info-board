@@ -2214,10 +2214,6 @@
         "notiz": "FRA-1 Aktive Nur dort geht VPN - prüfen\nFRA-2 Passive",
         "checklist": [
             {
-                "text": "PA-440-FRA-2 UPD",
-                "done": true
-            },
-            {
                 "text": "PA-440-FRA-1 UPD",
                 "done": false
             },
