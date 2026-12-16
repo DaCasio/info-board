@@ -2211,10 +2211,6 @@
         "notiz": "FRA-1 Aktive Nur dort geht VPN - prüfen\nFRA-2 Passive",
         "checklist": [
             {
-                "text": "PA-440-FRA-1 UPD",
-                "done": true
-            },
-            {
                 "text": "Vor schwenk PA-440-FRA-1 TSF passive ziehen",
                 "done": false
             },
