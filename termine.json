@@ -2212,7 +2212,7 @@
         "checklist": [
             {
                 "text": "Vor schwenk PA-440-FRA-1 TSF passive ziehen",
-                "done": false
+                "done": true
             },
             {
                 "text": "Vor schwenk PA-440-FRA-2 TSF active ziehen",
