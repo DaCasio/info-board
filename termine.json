@@ -2399,5 +2399,36 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "MADC - MA - OR - PL: a Firewalls",
+        "start": "2026-12-17T12:00",
+        "ziel": "2026-12-17T13:30",
+        "tags": [
+            "ARBEIT",
+            "UPD"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "11.2.10-h20",
+        "checklist": [
+            {
+                "text": "MADC",
+                "done": false
+            },
+            {
+                "text": "MA",
+                "done": false
+            },
+            {
+                "text": "OR",
+                "done": false
+            },
+            {
+                "text": "PL",
+                "done": false
+            }
+        ]
     }
 ]
