@@ -2405,5 +2405,24 @@
         "days": [],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "BLOCKER UPD ANO",
+        "start": "2027-01-11T08:00",
+        "ziel": "2027-01-11T17:00",
+        "tags": [
+            "ARBEIT",
+            "UPD"
+        ],
+        "repeat": "weekly",
+        "repeatUntil": "2027-01-28",
+        "days": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "notiz": "",
+        "checklist": []
     }
 ]
