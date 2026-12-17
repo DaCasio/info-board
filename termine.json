@@ -603,17 +603,6 @@
         "checklist": []
     },
     {
-        "name": "Dämmerung ",
-        "start": "2026-12-17T15:46",
-        "ziel": "2026-12-17T17:06",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "Dämmerung (16:26–17:06 Uhr)",
         "start": "2026-12-18T15:46",
         "ziel": "2026-12-18T16:26",
