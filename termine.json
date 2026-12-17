@@ -2207,11 +2207,11 @@
             },
             {
                 "text": "OR",
-                "done": true
+                "done": false
             },
             {
                 "text": "PL",
-                "done": true
+                "done": false
             }
         ]
     },
