@@ -2363,7 +2363,7 @@
             },
             {
                 "text": "OR",
-                "done": false
+                "done": true
             },
             {
                 "text": "PL",
