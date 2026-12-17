@@ -2202,7 +2202,7 @@
         "checklist": [
             {
                 "text": "MADC",
-                "done": false
+                "done": true
             },
             {
                 "text": "MA",
