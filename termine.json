@@ -2396,17 +2396,6 @@
         "checklist": []
     },
     {
-        "name": "Brot rausholen",
-        "start": null,
-        "ziel": "2026-12-17T10:35",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "BLOCKER UPD ANO",
         "start": "2027-01-11T08:00",
         "ziel": "2027-01-11T17:00",
