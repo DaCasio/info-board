@@ -2343,19 +2343,6 @@
         "checklist": []
     },
     {
-        "name": "Picnic",
-        "start": null,
-        "ziel": "2026-12-17T09:45",
-        "tags": [
-            "INFO"
-        ],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "Wandern",
         "start": null,
         "ziel": "2026-12-20T11:00",
