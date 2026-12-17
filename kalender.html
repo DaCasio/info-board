@@ -498,7 +498,7 @@
         }
 
         /* ---------- Tagesansicht ---------- */
-        function formatNotizText(txt) {
+        function formatNotizTextRoh(txt) {
             const formatted = txt.split('\n').map(line => {
                 const tl = line.trim();
                 if (tl.startsWith('[ ]')) return '<span class="cb-line">\u2610 ' + esc(tl.slice(3)) + '</span>';
@@ -753,6 +753,26 @@
         holeDaten();
         setInterval(holeDaten, DATEN_INTERVALL_MS);
         setInterval(tick, 1000);
-    </script>
+        /* ---- Notizzeilen mit Einzug und Haenge-Einzug (Listen) ---- */
+    function notizZeileMitEinzug(zeile, formatFn) {
+        const m = zeile.match(/^( *)(\u2022 |\d+\. )?([\s\S]*)$/);
+        const n = m[1].length;
+        const marker = m[2] ? m[2].trim() : '';
+        if (!n && !marker) {
+            return '<div>' + (zeile.trim() ? formatFn(zeile) : '&nbsp;') + '</div>';
+        }
+        const inhalt = m[3].trim() ? formatFn(m[3]) : '&nbsp;';
+        const einzug = n * 0.5;
+        if (!marker) return '<div style="padding-left:' + einzug + 'em">' + inhalt + '</div>';
+        return '<div style="padding-left:' + (einzug + 1.6) + 'em;text-indent:-1.6em">' +
+            '<span style="display:inline-block;min-width:1.6em;text-indent:0">' + marker + '</span>' +
+            inhalt + '</div>';
+    }
+
+        function formatNotizText(txt) {
+            return txt.split(/\r?\n/).map(z => notizZeileMitEinzug(z, formatNotizTextRoh)).join('');
+        }
+
+</script>
 </body>
 </html>

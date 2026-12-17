@@ -688,7 +688,7 @@
 
     function setFilter(tag) { activeFilter = tag; render(); }
     
-    function format(txt) {
+    function formatRoh(txt) {
         if(!txt) return "";
         return txt
         .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
@@ -1011,6 +1011,27 @@
             indentSelection(ev.shiftKey ? -1 : 1);
         }
     });
+
+    /* ---- Notizzeilen mit Einzug und Haenge-Einzug (Listen) ---- */
+    function notizZeileMitEinzug(zeile, formatFn) {
+        const m = zeile.match(/^( *)(\u2022 |\d+\. )?([\s\S]*)$/);
+        const n = m[1].length;
+        const marker = m[2] ? m[2].trim() : '';
+        if (!n && !marker) {
+            return '<div>' + (zeile.trim() ? formatFn(zeile) : '&nbsp;') + '</div>';
+        }
+        const inhalt = m[3].trim() ? formatFn(m[3]) : '&nbsp;';
+        const einzug = n * 0.5;
+        if (!marker) return '<div style="padding-left:' + einzug + 'em">' + inhalt + '</div>';
+        return '<div style="padding-left:' + (einzug + 1.6) + 'em;text-indent:-1.6em">' +
+            '<span style="display:inline-block;min-width:1.6em;text-indent:0">' + marker + '</span>' +
+            inhalt + '</div>';
+    }
+
+    function format(txt) {
+        if (!txt) return '';
+        return txt.split(/\r?\n/).map(z => notizZeileMitEinzug(z, formatRoh)).join('');
+    }
 
 </script>
 </body>
