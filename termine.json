@@ -2389,5 +2389,18 @@
         ],
         "notiz": "",
         "checklist": []
+    },
+    {
+        "name": "Bummstruppe gegen AfD",
+        "start": null,
+        "ziel": "2027-11-01T09:00",
+        "tags": [
+            "INFO"
+        ],
+        "repeat": "none",
+        "repeatUntil": null,
+        "days": [],
+        "notiz": "Die Arbeitsgruppe soll Material zusammentragen und bis November 2027 „ergebnisoffen“ prüfen, ob ein Verbotsantrag beim Bundesverfassungsgericht Aussicht auf Erfolg hätte. Alternativ soll sie prüfen, ob ein Ausschluss von der staatlichen Parteienfinanzierung in Frage kommt. Erst auf Grundlage des Abschlussberichts soll über einen tatsächlichen Antrag entschieden werden.",
+        "checklist": []
     }
 ]
