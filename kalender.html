@@ -701,18 +701,35 @@
             el.classList.toggle('error', isError);
         }
 
-                const DATEN_URL = 'termine.json';
-        const DATEN_FALLBACK_URL = 'https://raw.githubusercontent.com/DaCasio/info-board/main/termine.json';
+                const DATEN_API_URL = 'https://api.github.com/repos/DaCasio/info-data/contents/termine.json';
+        const TOKEN_SCHLUESSEL = 'termin_monitor_lesetoken';
+
+        (function tokenAusAdresse() {
+            const m = location.hash.match(/token=([^&]+)/);
+            if (!m) return;
+            localStorage.setItem(TOKEN_SCHLUESSEL, decodeURIComponent(m[1]));
+            history.replaceState(null, '', location.pathname + location.search);
+        })();
+
+        function holeToken() {
+            return localStorage.getItem('termin_monitor_token') || localStorage.getItem(TOKEN_SCHLUESSEL) || '';
+        }
 
         async function ladeTermineText() {
-            const bust = '?t=' + Date.now();
-            try {
-                const r = await fetch(DATEN_URL + bust, { cache: 'no-store' });
-                if (r.ok) return await r.text();
-            } catch (e) { }
-            const r2 = await fetch(DATEN_FALLBACK_URL + bust, { cache: 'no-store' });
-            if (!r2.ok) throw new Error('HTTP ' + r2.status);
-            return await r2.text();
+            const token = holeToken();
+            if (!token) throw new Error('Kein Zugang: Seite einmal mit #token=DEIN_LESETOKEN \u00f6ffnen oder in der Steuerzentrale anmelden.');
+            const r = await fetch(DATEN_API_URL, {
+                headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.raw+json' },
+                cache: 'no-store'
+            });
+            if (r.status === 401) {
+                localStorage.removeItem(TOKEN_SCHLUESSEL);
+                localStorage.removeItem('termin_monitor_token');
+                throw new Error('Token ung\u00fcltig oder abgelaufen (HTTP 401).');
+            }
+            if (r.status === 404) throw new Error('Kein Zugriff auf info-data (HTTP 404). Token pr\u00fcfen.');
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return await r.text();
         }
 
         async function holeDaten() {
@@ -725,7 +742,10 @@
                     neuZeichnen();
                 }
             } catch (e) {
-                setSync('Offline \u2013 letzte Daten', true);
+                setSync('Sync-Fehler \u2013 ' + e.message, true);
+                if (!datenJson) {
+                    document.getElementById('kalender').innerHTML = '<p class="leer">' + esc(e.message) + '</p>';
+                }
             }
         }
 

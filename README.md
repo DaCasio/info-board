@@ -136,10 +136,10 @@ A control center for appointments, deadlines, and time windows. It is optimized 
 
 ## ⚙️ Einrichtung / Setup (DE/EN)
 
-1. **GitHub:** Erstelle ein privates Repository mit einer Datei `termine.json`; ihr initialer Inhalt ist `[]`.
-2. **Token:** Erzeuge einen fine-grained GitHub Personal Access Token nur für dieses Repository mit der Berechtigung „Contents: Read and write“. Der Token steht nicht im Code: `index.html` fragt ihn beim ersten Öffnen ab und speichert ihn nur lokal im Browser. `display.html` und `kalender.html` brauchen keinen Token, sie lesen `termine.json` direkt.
+1. **GitHub:** Lege ein privates Daten-Repository an (hier `info-data`) mit `termine.json` (Inhalt `[]`) und `neu.json` (Inhalt `[]`) sowie dem Workflow `merge-neu.yml`. Die Seiten liegen im öffentlichen Repository `info-board`.
+2. **Token:** Erzeuge fine-grained Tokens nur für das Daten-Repository: einen mit „Contents: Read and write“ für `index.html`, einen mit „Contents: Read-only“ für reine Anzeigegeräte. Die Tokens stehen nicht im Code. `index.html` fragt beim Login danach und speichert den Token nur lokal. Anzeigegeräte öffnen `display.html#token=…` oder `kalender.html#token=…` einmal; die Seite speichert den Token und entfernt ihn aus der Adresse.
 3. **Login:** Der Login in `index.html` prüft den Token direkt bei GitHub. Es gibt keine PIN mehr.
-4. **URLs:** Passe `G_URL` in `index.html` und `DATEN_FALLBACK_URL` in `display.html` und `kalender.html` auf dein Repository an.
+4. **URLs:** Passe `G_URL` in `index.html` und `DATEN_API_URL` in `display.html` und `kalender.html` auf dein Daten-Repository an.
 5. **Datenformat:** Jeder Termin wird in `termine.json` als Objekt im JSON-Array gespeichert. Pflichtfelder sind mindestens Titel (`name`) und Fälligkeit/Ende (`ziel`).
 
 ### Für E-Ink- und Passive-Displays

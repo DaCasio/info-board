@@ -173,7 +173,7 @@
 
     <div id="login-overlay">
         <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid var(--accent); text-align: center;">
-            <h2 style="color:var(--accent); margin-top:0;">SYSTEM LOGIN</h2><div style="color:#aaa; font-size:0.8em; margin-bottom:10px;">Fine-grained GitHub-Token (Contents: Read and write)</div>
+            <h2 style="color:var(--accent); margin-top:0;">SYSTEM LOGIN</h2><div style="color:#aaa; font-size:0.8em; margin-bottom:10px;">Fine-grained GitHub-Token für info-data (Contents: Read and write)</div>
             <input type="password" id="pin" placeholder="GitHub-Token einfügen" autocomplete="off" style="width:min(80vw,380px); text-align:center; font-size:16px; border: 2px solid var(--accent);">
             <br><button class="btn-main" onclick="login()">ENTER</button>
         </div>
@@ -305,7 +305,7 @@
 
 <script>
     let GH_TOKEN = localStorage.getItem('termin_monitor_token') || '';
-    const G_URL = 'https://api.github.com/repos/dacasio/info-board/contents/termine.json';
+    const G_URL = 'https://api.github.com/repos/dacasio/info-data/contents/termine.json';
     let data = [], currentSha = "", isLogged = false, activeFilter = "ALL";
     let calDate = new Date();
     let currentChecklist = [];
