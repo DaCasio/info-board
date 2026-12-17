@@ -2188,7 +2188,7 @@
         "checklist": []
     },
     {
-        "name": "08 MADC - MA - OR - PL: passive Firewalls",
+        "name": "MADC - MA - OR - PL: p Firewalls",
         "start": "2026-12-17T09:00",
         "ziel": "2026-12-17T10:30",
         "tags": [
@@ -2199,7 +2199,24 @@
         "repeatUntil": null,
         "days": [],
         "notiz": "11.2.10-h20",
-        "checklist": []
+        "checklist": [
+            {
+                "text": "MADC",
+                "done": false
+            },
+            {
+                "text": "MA",
+                "done": false
+            },
+            {
+                "text": "OR",
+                "done": false
+            },
+            {
+                "text": "PL",
+                "done": false
+            }
+        ]
     },
     {
         "name": "Feierabend",
