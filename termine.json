@@ -2194,19 +2194,6 @@
         "checklist": []
     },
     {
-        "name": "Pause",
-        "start": "2026-12-17T13:30",
-        "ziel": "2026-12-17T14:30",
-        "tags": [
-            "ARBEIT"
-        ],
-        "repeat": "daily",
-        "repeatUntil": "2026-12-17",
-        "days": [],
-        "notiz": "",
-        "checklist": []
-    },
-    {
         "name": "Einstufung AfD",
         "start": null,
         "ziel": "2027-03-10T09:00",
