@@ -32,7 +32,7 @@ Ein Kontrollzentrum für Termine, Fristen und Zeitfenster. Optimiert für die De
 | Bereich | `index.html` | `display.html` | `ipad.html` | `iphone.html` |
 |---|---|---|---|---|
 | Zweck | Verwalten, erstellen und bearbeiten | Passive, reine Anzeige (E-Ink) | Read-only, iPad Hochformat | Read-only, iPhone Hochformat |
-| Login | PIN-Login erforderlich | Kein Login | Kein Login | Kein Login |
+| Login | Token-Login erforderlich | Kein Login | Kein Login | Kein Login |
 | Ansicht | Monitor, Kalender, Editor, Filter | Reduzierte Terminübersicht | Terminliste mit Uhr und Sync-Hinweis | Einspaltige Terminliste mit Uhr und Sync-Hinweis |
 | Aktualisierung | Live-Countdown im Sekundentakt | Datenabruf und Anzeigeaktualisierung alle 60 Sekunden | Datenabruf alle 20 s, Listenaufbau alle 15 s, Countdown jede Sekunde | Datenabruf alle 20 s, Listenaufbau alle 15 s, Countdown jede Sekunde |
 | Zeitangaben der Termine | Mit Sekunden | Ohne Sekunden | Ohne Sekunden | Ohne Sekunden |
@@ -70,7 +70,7 @@ A control center for appointments, deadlines, and time windows. It is optimized 
 ## 📁 Dateistruktur / File Structure
 
 ```text
-├── index.html       # Haupt-Editor + Monitor + Kalender; PIN-Login erforderlich
+├── index.html       # Haupt-Editor + Monitor + Kalender; Token-Login erforderlich
 ├── display.html     # Passive E-Ink-/Dashboard-Anzeige; read-only, kein Login
 ├── ipad.html        # Read-only-Ansicht für das iPad im Hochformat; kein Login
 ├── iphone.html      # Read-only-Ansicht für das iPhone im Hochformat (einspaltig); kein Login
@@ -137,9 +137,9 @@ A control center for appointments, deadlines, and time windows. It is optimized 
 ## ⚙️ Einrichtung / Setup (DE/EN)
 
 1. **GitHub:** Erstelle ein privates Repository mit einer Datei `termine.json`; ihr initialer Inhalt ist `[]`.
-2. **Token:** Erzeuge einen GitHub Personal Access Token (classic) mit passendem Repository-Zugriff und hinterlege ihn im Code. Für die bestehende Aufteilung werden `t1` und `t2` verwendet.
-3. **PIN:** Die aktuelle Standard-PIN ist `0508`. Für eine Änderung den passenden Base64-Wert in `P_ENC` aktualisieren.
-4. **URLs:** Passe `G_URL` in `index.html` beziehungsweise `GITHUB_URL` in `display.html`, `ipad.html` und `iphone.html` auf dein Repository an.
+2. **Token:** Erzeuge einen fine-grained GitHub Personal Access Token nur für dieses Repository mit der Berechtigung „Contents: Read and write“. Der Token steht nicht im Code: `index.html` fragt ihn beim ersten Öffnen ab und speichert ihn nur lokal im Browser. `display.html` und `kalender.html` brauchen keinen Token, sie lesen `termine.json` direkt.
+3. **Login:** Der Login in `index.html` prüft den Token direkt bei GitHub. Es gibt keine PIN mehr.
+4. **URLs:** Passe `G_URL` in `index.html` und `DATEN_FALLBACK_URL` in `display.html` und `kalender.html` auf dein Repository an.
 5. **Datenformat:** Jeder Termin wird in `termine.json` als Objekt im JSON-Array gespeichert. Pflichtfelder sind mindestens Titel (`name`) und Fälligkeit/Ende (`ziel`).
 
 ### Für E-Ink- und Passive-Displays

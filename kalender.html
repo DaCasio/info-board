@@ -172,10 +172,6 @@
     </div>
 
     <script>
-    const t1 = "github_pat_11BBRVHCQ0JKci9TH0rzTN";
-    const t2 = "_gYah7ipsVc8m1JAgHG1IR8CC3ANs7soD776kW9DzZF1XQU7M4KQVBgG1bow";
-        const GITHUB_TOKEN = t1 + t2;
-        const GITHUB_URL = 'https://api.github.com/repos/dacasio/info-board/contents/termine.json';
         const DATEN_INTERVALL_MS = 15000;
         const LAYOUT_INTERVALL_S = 15;
         const SERIEN_TAGE = 365;
@@ -705,26 +701,28 @@
             el.classList.toggle('error', isError);
         }
 
+                const DATEN_URL = 'termine.json';
+        const DATEN_FALLBACK_URL = 'https://raw.githubusercontent.com/DaCasio/info-board/main/termine.json';
+
+        async function ladeTermineText() {
+            const bust = '?t=' + Date.now();
+            try {
+                const r = await fetch(DATEN_URL + bust, { cache: 'no-store' });
+                if (r.ok) return await r.text();
+            } catch (e) { }
+            const r2 = await fetch(DATEN_FALLBACK_URL + bust, { cache: 'no-store' });
+            if (!r2.ok) throw new Error('HTTP ' + r2.status);
+            return await r2.text();
+        }
+
         async function holeDaten() {
             try {
-                const response = await fetch(GITHUB_URL, {
-                    headers: { 'Authorization': `token ${GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' },
-                    cache: 'no-store'
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    const str = atob(data.content);
-                    const bytes = new Uint8Array(str.length);
-                    for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
-                    const text = new TextDecoder().decode(bytes);
-                    setSync('Sync ' + new Date().toLocaleTimeString('de-DE'), false);
-                    if (text !== datenJson) {
-                        datenJson = text;
-                        termineDaten = JSON.parse(text);
-                        neuZeichnen();
-                    }
-                } else {
-                    setSync('Sync-Fehler (' + response.status + ')', true);
+                const text = await ladeTermineText();
+                setSync('Sync ' + new Date().toLocaleTimeString('de-DE'), false);
+                if (text !== datenJson) {
+                    datenJson = text;
+                    termineDaten = JSON.parse(text);
+                    neuZeichnen();
                 }
             } catch (e) {
                 setSync('Offline \u2013 letzte Daten', true);
