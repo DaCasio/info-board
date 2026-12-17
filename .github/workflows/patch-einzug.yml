@@ -1,0 +1,26 @@
+name: Patch Notiz-Einzug (einmalig)
+
+on:
+  push:
+    paths:
+      - '.github/patches/patch_einzug.py'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch anwenden
+        run: python3 .github/patches/patch_einzug.py
+      - name: Committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f .github/patches/patch_einzug.py
+          git add index.html display.html kalender.html
+          git commit -m "Notes: hanging indent for wrapped list and indented lines" || exit 0
+          git pull --rebase origin main
+          git push
