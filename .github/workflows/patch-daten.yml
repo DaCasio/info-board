@@ -1,0 +1,26 @@
+name: Patch Daten-Repo (einmalig)
+
+on:
+  push:
+    paths:
+      - '.github/patches/patch_daten.py'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch anwenden
+        run: python3 .github/patches/patch_daten.py
+      - name: Committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f .github/patches/patch_daten.py
+          git add index.html display.html kalender.html README.md
+          git commit -m "Pages read data from private info-data repo via token" || exit 0
+          git pull --rebase origin main
+          git push
