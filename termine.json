@@ -2346,7 +2346,7 @@
     {
         "name": "MADC - MA - OR - PL: a",
         "start": "2026-12-17T12:00",
-        "ziel": "2026-12-17T13:00",
+        "ziel": "2026-12-17T13:15",
         "tags": [],
         "repeat": "none",
         "repeatUntil": null,
