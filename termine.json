@@ -2188,34 +2188,6 @@
         "checklist": []
     },
     {
-        "name": "MADC - MA - OR - PL: p",
-        "start": "2026-12-17T09:00",
-        "ziel": "2026-12-17T10:30",
-        "tags": [],
-        "repeat": "none",
-        "repeatUntil": null,
-        "days": [],
-        "notiz": "",
-        "checklist": [
-            {
-                "text": "MADC",
-                "done": true
-            },
-            {
-                "text": "MA",
-                "done": true
-            },
-            {
-                "text": "OR",
-                "done": true
-            },
-            {
-                "text": "PL",
-                "done": true
-            }
-        ]
-    },
-    {
         "name": "Feierabend",
         "start": null,
         "ziel": "2026-12-17T17:30",
