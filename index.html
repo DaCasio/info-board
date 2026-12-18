@@ -57,7 +57,7 @@
         .tool-btn { background: #2a2a2a; color: var(--accent); border: 1px solid var(--accent); padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75em; font-weight: bold; }
         .tool-btn:hover { background: var(--accent); color: black; }
         
-        .tool-btn.arrow-btn { font-size: 1.35em; line-height: 1; padding: 3px 14px; }
+        .tool-btn.arrow-btn { font-size: 1.1em; line-height: 1.15; padding: 4px 12px; }
         .tool-btn.ics-btn { margin-left: auto; }
         .tool-btn.restore-btn { border-color: #ff9900; color: #ff9900; margin-left: 0; }
         .tool-btn.backup-btn { border-color: #00ff00; color: #00ff00; margin-left: 0; }
@@ -270,8 +270,8 @@
             <div class="toolbar">
                 <button class="tool-btn arrow-btn" onclick="indentSelection(-1)" title="Ausrücken (Shift+Tab)" aria-label="Ausrücken">←</button>
                 <button class="tool-btn arrow-btn" onclick="indentSelection(1)" title="Einrücken (Tab)" aria-label="Einrücken">→</button>
-                <button class="tool-btn arrow-btn" onclick="listSelection('bullet')" title="Aufzählung mit Punkten" aria-label="Punkte">•</button>
-                <button class="tool-btn arrow-btn" onclick="listSelection('number')" title="Aufzählung mit Nummern" aria-label="Nummern">1.</button>
+                <button class="tool-btn" onclick="listSelection('bullet')" title="Aufzählung mit Punkten" aria-label="Punkte">•</button>
+                <button class="tool-btn" onclick="listSelection('number')" title="Aufzählung mit Nummern" aria-label="Nummern">1.</button>
                 <button class="tool-btn ics-btn" onclick="document.getElementById('ics-upload').click()">📅 ICS IMPORT</button>
                 <input type="file" id="ics-upload" accept=".ics" style="display:none" onchange="importICS(this)">
                 <button class="tool-btn restore-btn" onclick="document.getElementById('backup-upload').click()">📂 RESTORE</button>
