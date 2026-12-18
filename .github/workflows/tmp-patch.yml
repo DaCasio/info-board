@@ -1,0 +1,47 @@
+name: tmp-patch
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-patch.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html
+        run: |
+          python3 - <<'PY'
+          import re
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          def sub(pat, rep):
+              global s
+              s, n = re.subn(pat, lambda m: rep, s)
+              assert n == 1, pat
+          sub(r'<button class="tool-btn" onclick="indentSelection\(-1\)"[^>]*>[^<]*</button>',
+              '</div>\n            <div class="toolbar">\n                <button class="tool-btn arrow-btn" onclick="indentSelection(-1)" title="Ausrücken (Shift+Tab)" aria-label="Ausrücken">←</button>')
+          sub(r'<button class="tool-btn" onclick="indentSelection\(1\)"[^>]*>[^<]*</button>',
+              '<button class="tool-btn arrow-btn" onclick="indentSelection(1)" title="Einrücken (Tab)" aria-label="Einrücken">→</button>')
+          sub(r'<button class="tool-btn" onclick="listSelection\(\'bullet\'\)"[^>]*>[^<]*</button>',
+              "<button class=\"tool-btn arrow-btn\" onclick=\"listSelection('bullet')\" title=\"Aufzählung mit Punkten\" aria-label=\"Punkte\">•</button>")
+          sub(r'<button class="tool-btn" onclick="listSelection\(\'number\'\)"[^>]*>[^<]*</button>',
+              "<button class=\"tool-btn arrow-btn\" onclick=\"listSelection('number')\" title=\"Aufzählung mit Nummern\" aria-label=\"Nummern\">1.</button>")
+          sub(r'<button class="tool-btn" onclick="document\.getElementById\(\'ics-upload\'\)\.click\(\)">',
+              "<button class=\"tool-btn ics-btn\" onclick=\"document.getElementById('ics-upload').click()\">")
+          old = 'color: #ff9900; margin-left: auto; }'
+          assert s.count(old) == 1
+          s = s.replace(old, 'color: #ff9900; margin-left: 0; }', 1)
+          css = '.tool-btn.restore-btn {'
+          assert s.count(css) == 1
+          s = s.replace(css, '.tool-btn.arrow-btn { font-size: 1.35em; line-height: 1; padding: 3px 14px; }\n        .tool-btn.ics-btn { margin-left: auto; }\n        ' + css, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'DaCasio'
+          git config user.email '140727178+DaCasio@users.noreply.github.com'
+          git add index.html
+          git commit -m 'Toolbar: zweite Reihe, Symbole links, ICS/Restore/Backup rechts'
+          git push
