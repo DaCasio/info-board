@@ -1,0 +1,32 @@
+name: tmp-patch
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-patch.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html
+        run: |
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          old = '.tool-btn.arrow-btn { font-size: 1.35em; line-height: 1; padding: 3px 14px; }'
+          assert s.count(old) == 1
+          s = s.replace(old, '.tool-btn.arrow-btn { font-size: 1.1em; line-height: 1.15; padding: 4px 12px; }', 1)
+          a = 'class="tool-btn arrow-btn" onclick="listSelection('
+          assert s.count(a) == 2
+          s = s.replace(a, 'class="tool-btn" onclick="listSelection(')
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'DaCasio'
+          git config user.email '140727178+DaCasio@users.noreply.github.com'
+          git add index.html
+          git commit -m 'Toolbar: Symbolgroessen angepasst'
+          git push
